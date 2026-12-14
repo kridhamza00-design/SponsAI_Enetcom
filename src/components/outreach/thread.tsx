@@ -23,8 +23,8 @@ export function Thread({ messages, t, locale, companyName, children }: { message
                 {m.sentByAi ? <span className="chip bg-lilac-soft text-lilac"><Bot className="size-3" />{t.modes.sentByAi}</span> : null}
                 {m.status === "failed" || m.status === "uncertain" ? <span className="chip bg-blush-soft text-blush">{t.outreach.status[m.status]}</span> : null}
               </div>
-              {m.subject ? <p className="font-semibold">{m.subject}</p> : null}
-              <p className="mt-1 text-sm leading-relaxed whitespace-pre-wrap">{m.body}</p>
+              {m.subject ? <p className="font-semibold [overflow-wrap:anywhere]">{m.subject}</p> : null}
+              <p className="mt-1 text-sm leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">{m.body}</p>
               {children?.(m)}
             </div>
           </li>

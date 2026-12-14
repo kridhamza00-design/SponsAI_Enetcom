@@ -20,7 +20,7 @@ const fr = {
     foundedYear: "Année de création", teamSize: "Taille de l'équipe (permanents et bénévoles)", reach: "Portée en ligne (abonnés, newsletter, site)", channels: "Canaux de communication", budgetRange: "Budget habituel d'un événement",
     pastSponsorsTitle: "Vos partenaires passés", pastSponsorsSub: "Chaque partenaire passé renforce les recommandations et la crédibilité de vos dossiers.", sponsorName: "Partenaire", sponsorEvent: "Événement", sponsorYear: "Année", sponsorSupport: "Type de soutien", sponsorAmount: "Montant (si connu)", addSponsor: "Ajouter un partenaire",
     partnerTypes: "Types de partenaires recherchés", partnerTypeOptions: { cash: "Financier", in_kind: "En nature", media: "Média", institutional: "Institutionnel", technical: "Technique" },
-    saved: "Enregistré automatiquement", generateSummary: "Générer la synthèse", next: "Suivant", stepOf: "Étape",
+    saved: "Enregistré", generateSummary: "Générer la synthèse", next: "Suivant", stepOf: "Étape",
     orgType: "Type de structure", sector: "Domaine d'activité", city: "Ville principale", territory: "Territoire couvert", website: "Site web",
     mission: "Mission, en une ou deux phrases", audience: "Qui est votre public ?", audienceSize: "Taille d'audience habituelle", resources: "Vos moyens (équipe, réseau, partenaires, communauté)",
     experience: "Votre expérience événementielle", pastSponsors: "Partenaires passés et formes de soutien", objectives: "Ce que vous attendez des sponsors", values: "Valeurs non négociables",
@@ -83,11 +83,11 @@ const fr = {
     relationship: "Relation", company: "Entreprise", contact: "Contact", contactName: "Nom", contactEmail: "Email", contactRole: "Fonction", whyMatch: "Pourquoi ce sponsor",
     timeline: "Échanges", noMessages: "Aucun échange pour le moment.", handshake: "Handshake", draftHandshake: "Rédiger le handshake", subject: "Objet", body: "Message", to: "À",
     approveHint: "L'approbation porte sur cette version exacte. Toute modification l'annule.", approvedVersion: "Version approuvée", modified: "Modifié depuis l'approbation",
-    sendHint: "Envoi via l'outbox de démonstration : rien ne part réellement tant qu'aucun fournisseur email n'est configuré.", logReply: "Enregistrer une réponse du sponsor", replyPlaceholder: "Collez la réponse reçue…",
+    sendHint: "Boîte d'envoi de démonstration : aucun e-mail ne quitte SponsAi tant que vous n'avez pas connecté Gmail.", logReply: "Enregistrer une réponse du sponsor", replyPlaceholder: "Collez la réponse reçue…",
     classify: "Analyser la réponse", category: "Lecture proposée", confirmCategory: "Confirmer cette lecture", confidence: "confiance",
     cats: { interest: "Intérêt", dossier_request: "Demande de dossier", question: "Question", redirect: "Redirection", auto_reply: "Réponse automatique", refusal: "Refus", unsubscribe: "Désinscription" },
     catEffect: { interest: "Débloque la qualification.", dossier_request: "Débloque la qualification et le dossier.", question: "Préparez une réponse de clarification.", redirect: "Mettez à jour le contact puis recontactez.", auto_reply: "Aucune action : en attente d'une réponse humaine.", refusal: "La relation sera clôturée, sans relance.", unsubscribe: "Le contact sera ajouté à la liste d'opposition." },
-    qualification: "Qualification du sponsor", qualificationSub: "Ce que le sponsor a réellement exprimé. Les inconnues restent des questions.", extract: "Extraire depuis les réponses",
+    qualification: "Qualification du sponsor", qualificationSub: "Ce que le sponsor a dit dans ses réponses. Les inconnues restent des questions.", extract: "Extraire depuis les réponses",
     q: { objectives: "Objectifs", audienceSought: "Audience recherchée", contributionTypes: "Types d'apport", budgetRange: "Fourchette budgétaire", timeline: "Calendrier", requirements: "Exigences", decisionProcess: "Processus de décision", unknowns: "Questions ouvertes (une par ligne)" },
     confirmQualification: "Confirmer la qualification", dossier: "Dossier dédié", dossierLocked: "Le dossier se débloque après une réponse intéressée confirmée et une qualification relue.",
     generateDossier: "Générer le dossier", newVersion: "Nouvelle version", approveDossier: "Approuver cette version", sendDossier: "Marquer comme envoyé", shareLink: "Lien de partage", createLink: "Créer un lien (14 jours)", revoke: "Révoquer",
@@ -114,7 +114,7 @@ const fr = {
     dailyLimit: "Limite quotidienne de 10 messages atteinte.", newRecipientLimit: "Limite de 5 nouveaux destinataires par jour atteinte.", newReply: "Une nouvelle réponse est arrivée : relisez avant d'envoyer.", uncertain: "Statut d\'envoi incertain : vérifiez la boîte mail avant de réessayer.", failed: "L\'envoi a échoué. Rien n\'est parti.",
   },
   sponsor: {
-    available: "Disponible", quantity: "Quantité", amount: "Montant", agreedHint: "Enregistrez le montant convenu des deux côtés. Les contreparties restent réservées à ce sponsor.", cancelHint: "Libère les contreparties réservées. Vous pourrez ensuite faire une nouvelle proposition.", cancelledNote: "Cet accord a été annulé.",
+    noAmount: "Pas encore de montant", laneEmpty: "Personne à cette étape",     available: "Disponible", quantity: "Quantité", amount: "Montant", agreedHint: "Enregistrez le montant convenu des deux côtés. Les contreparties restent réservées à ce sponsor.", cancelHint: "Libère les contreparties réservées. Vous pourrez ensuite faire une nouvelle proposition.", cancelledNote: "Cet accord a été annulé.",
         dossierStatus: { draft: "Brouillon", approved: "Approuvé", sent: "Envoyé" }, onePerLine: "un par ligne",
     d: { title: "Titre", intro: "Introduction", whyYou: "Pourquoi vous", audience: "Public", options: "Options", mutualBenefits: "Bénéfices mutuels", activation: "Idées d'activation", limits: "Limites", questions: "Questions ouvertes", nextSteps: "Prochaines étapes" },
     approveDossierHint: "Relisez le dossier, corrigez ce qui doit l'être, puis approuvez-le. Une version approuvée ne change plus.", sendDossierHint: "SponsAi crée un lien valable 14 jours et prépare l'e-mail dans la page Conversation, où vous l'approuvez et l'envoyez.",
@@ -137,7 +137,7 @@ const fr = {
   },
   outreach: {
     conf: { low: "confiance faible", medium: "confiance moyenne", high: "confiance élevée" }, 
-    gmailSync: "Les réponses arrivent automatiquement depuis votre boîte Gmail. Vous pouvez aussi en coller une ici.", manualHint: "Aucune boîte connectée : collez ici les réponses reçues. Connectez Gmail dans les Paramètres pour les capter automatiquement.", closeTitle: "Clore cette relation", closeReason: "Raison (facultatif)", close: "Clore", 
+    gmailSync: "SponsAi récupère les réponses dans votre boîte Gmail. Vous pouvez aussi en coller une ici.", manualHint: "Aucune boîte connectée : collez ici les réponses reçues. Connectez Gmail dans les Paramètres et SponsAi les récupère pour vous.", closeTitle: "Clore cette relation", closeReason: "Raison (facultatif)", close: "Clore", 
     demoInbox: "Boîte de démo, simuler une réponse :", status: { failed: "Échec", uncertain: "Incertain" },
     presets: {
       interest: { label: "Intéressé", text: "Bonjour, merci pour votre message. Votre événement correspond à nos priorités cette année. Pourriez-vous nous envoyer votre dossier de sponsoring et les packs disponibles ? Cordialement." },
@@ -146,7 +146,7 @@ const fr = {
       redirect: { label: "Redirection", text: "Bonjour, je ne suis pas la bonne personne. Merci de contacter notre responsable marketing à marketing@entreprise.example." },
     },
     whereNext: "Prochaine étape", isSponsor: "Cette entreprise a répondu avec intérêt : elle se trouve maintenant dans l'onglet Sponsors.", openSponsor: "Ouvrir la fiche sponsor",
-    back: "Retour à la prospection", noDraftYet: "Aucun e-mail pour l'instant. L'IA rédige un premier contact uniquement avec des faits confirmés ; vous le modifiez et l'approuvez.",
+    back: "Retour à la prospection", noDraftYet: "Aucun e-mail pour l'instant. L'IA rédige un premier contact à partir des seuls faits confirmés ; vous le modifiez et l'approuvez.",
     replies: "Réponses", lost: "Relation close", reopen: "Retour à la prospection",
   },
   team: { title: "Comité de sponsoring", sub: "Chaque membre a un accès complet à l'espace. Les actions sont tracées.", invite: "Créer un lien d'invitation", inviteEmail: "Email (facultatif, limite le lien à cette adresse)", link: "Lien d'invitation (valable 7 jours)", members: "Membres", joining: "Vous rejoignez", role: { owner: "Propriétaire", admin: "Admin", member: "Membre" }, pending: "Invitations en attente" },
@@ -167,7 +167,7 @@ const fr = {
     open: "Ouvrir", findContact: "Trouver un contact", remove: "Retirer", contactMissing: "Pas d'email de contact",
   },
   source: { badUrl: "Adresse invalide ou non autorisée.", socialBlocked: "Les réseaux sociaux ne sont jamais collectés : utilisez « Lien réseau social ».", unreachable: "Site injoignable.", robots: "Le site interdit la collecte automatique (robots.txt).", failed: "La recherche a échoué.", noFile: "Choisissez un fichier.", tooBig: "Fichier trop volumineux (2 Mo max).", emptyCsv: "Aucune ligne exploitable (colonne « nom » requise).", noDomain: "Pas de domaine connu pour cette entreprise.", noContact: "Aucun contact trouvé." },
-  ai: { budgetBlocked: "Budget IA de l'événement épuisé : rédigez manuellement ou augmentez le budget.", budgetWarn: "80 % du budget IA de l'événement utilisé.", failed: "La génération a échoué. Votre brouillon précédent est conservé." },
+  ai: { budgetBlocked: "Budget IA de l'événement épuisé : rédigez vous-même ou augmentez le budget.", budgetWarn: "80 % du budget IA de l'événement utilisé.", failed: "La génération a échoué. Votre brouillon précédent est conservé." },
 };
 export default fr;
 export type Dict = typeof fr;
