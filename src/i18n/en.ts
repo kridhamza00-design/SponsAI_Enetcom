@@ -22,7 +22,7 @@ const en: Dict = {
     foundedYear: "Year founded", teamSize: "Team size (staff and volunteers)", reach: "Online reach (followers, newsletter, website)", channels: "Communication channels", budgetRange: "Typical event budget",
     pastSponsorsTitle: "Your past partners", pastSponsorsSub: "Each past partner strengthens recommendations and the credibility of your dossiers.", sponsorName: "Partner", sponsorEvent: "Event", sponsorYear: "Year", sponsorSupport: "Type of support", sponsorAmount: "Amount (if known)", addSponsor: "Add a partner",
     partnerTypes: "Partner types you are looking for", partnerTypeOptions: { cash: "Financial", in_kind: "In kind", media: "Media", institutional: "Institutional", technical: "Technical" },
-    saved: "Saved automatically", generateSummary: "Generate the summary", next: "Next", stepOf: "Step",
+    saved: "Saved", generateSummary: "Generate the summary", next: "Next", stepOf: "Step",
     orgType: "Type of organisation", sector: "Field", city: "Main city", territory: "Territory covered", website: "Website",
     mission: "Mission, in one or two sentences", audience: "Who is your audience?", audienceSize: "Usual audience size", resources: "Your resources (team, network, partners, community)",
     experience: "Your event experience", pastSponsors: "Past partners and forms of support", objectives: "What you expect from sponsors", values: "Non-negotiable values",
@@ -85,11 +85,11 @@ const en: Dict = {
     relationship: "Relationship", company: "Company", contact: "Contact", contactName: "Name", contactEmail: "Email", contactRole: "Role", whyMatch: "Why this sponsor",
     timeline: "Exchanges", noMessages: "No exchanges yet.", handshake: "Handshake", draftHandshake: "Draft the handshake", subject: "Subject", body: "Message", to: "To",
     approveHint: "Approval covers this exact version. Any edit cancels it.", approvedVersion: "Approved version", modified: "Edited since approval",
-    sendHint: "Sent through the demo outbox: nothing actually leaves until an email provider is configured.", logReply: "Record a sponsor reply", replyPlaceholder: "Paste the reply you received…",
+    sendHint: "Demo outbox: no email leaves SponsAi until you connect Gmail.", logReply: "Record a sponsor reply", replyPlaceholder: "Paste the reply you received…",
     classify: "Analyse the reply", category: "Suggested reading", confirmCategory: "Confirm this reading", confidence: "confidence",
     cats: { interest: "Interest", dossier_request: "Dossier request", question: "Question", redirect: "Redirect", auto_reply: "Auto-reply", refusal: "Refusal", unsubscribe: "Unsubscribe" },
     catEffect: { interest: "Unlocks qualification.", dossier_request: "Unlocks qualification and the dossier.", question: "Prepare a clarifying reply.", redirect: "Update the contact, then reach out again.", auto_reply: "No action: waiting for a human reply.", refusal: "The relationship will be closed, with no follow-up.", unsubscribe: "The contact will be added to the opt-out list." },
-    qualification: "Sponsor qualification", qualificationSub: "What the sponsor actually said. Unknowns stay as questions.", extract: "Extract from replies",
+    qualification: "Sponsor qualification", qualificationSub: "What the sponsor said in their replies. Unknowns stay as questions.", extract: "Extract from replies",
     q: { objectives: "Objectives", audienceSought: "Audience sought", contributionTypes: "Contribution types", budgetRange: "Budget range", timeline: "Timeline", requirements: "Requirements", decisionProcess: "Decision process", unknowns: "Open questions (one per line)" },
     confirmQualification: "Confirm qualification", dossier: "Dedicated dossier", dossierLocked: "The dossier unlocks after a confirmed interested reply and a reviewed qualification.",
     generateDossier: "Generate the dossier", newVersion: "New version", approveDossier: "Approve this version", sendDossier: "Mark as sent", shareLink: "Share link", createLink: "Create a link (14 days)", revoke: "Revoke",
@@ -140,7 +140,11 @@ const en: Dict = {
     dailyLimit: "Daily limit of 10 messages reached.", newRecipientLimit: "Daily limit of 5 new recipients reached.", newReply: "A new reply arrived: review before sending.", uncertain: "Delivery status unknown: check the mailbox before trying again.", failed: "Sending failed. Nothing was sent.",
   },
   sponsor: {
-    yourReply: "Your reply",     staleInsight: "New exchanges since this summary. Refresh it.", confirmedV: "Confirmed, v", 
+    noAmount: "No amount yet", laneEmpty: "Nobody at this step",     available: "Available", quantity: "Quantity", amount: "Amount", agreedHint: "Record the amount you both agreed on. Counterparts stay reserved for this sponsor.", cancelHint: "Releases the reserved counterparts. You can start a new proposal afterwards.", cancelledNote: "This deal was cancelled.",
+        dossierStatus: { draft: "Draft", approved: "Approved", sent: "Sent" }, onePerLine: "one per line",
+    d: { title: "Title", intro: "Introduction", whyYou: "Why you", audience: "Audience", options: "Options", mutualBenefits: "Mutual benefits", activation: "Activation ideas", limits: "Limits", questions: "Open questions", nextSteps: "Next steps" },
+    approveDossierHint: "Read the dossier, fix what needs fixing, then approve it. An approved version can no longer change.", sendDossierHint: "SponsAi creates a 14-day link and prepares the email in the Conversation page, where you approve and send it.",
+        yourReply: "Your reply",     staleInsight: "New exchanges since this summary. Refresh it.", confirmedV: "Confirmed, v", 
     lanes: { qualifying: "Qualifying", dossier: "Dossier", negotiation: "Negotiation", won: "Signed" },
     emptyTitle: "No sponsor yet", emptySub: "A company appears here only once it replies with interest. Start in Prospection.",
     tabs: { summary: "Summary", conversation: "Conversation", dossier: "Dossier", deal: "Deal & payments" },
@@ -159,7 +163,7 @@ const en: Dict = {
   },
   outreach: {
     conf: { low: "low confidence", medium: "medium confidence", high: "high confidence" }, 
-    gmailSync: "Replies arrive from your Gmail mailbox automatically. You can also paste one here.", manualHint: "No mailbox connected yet: paste the replies you receive here. Connect Gmail in Settings to capture them automatically.", closeTitle: "Close this relationship", closeReason: "Reason (optional)", close: "Close", 
+    gmailSync: "SponsAi picks up replies from your Gmail mailbox. You can also paste one here.", manualHint: "No mailbox connected yet: paste the replies you receive here. Connect Gmail in Settings and SponsAi picks them up for you.", closeTitle: "Close this relationship", closeReason: "Reason (optional)", close: "Close", 
     demoInbox: "Demo inbox, simulate a reply:", status: { failed: "Failed", uncertain: "Uncertain" },
     presets: {
       interest: { label: "Interested", text: "Hello, thank you for your message. Your event matches our priorities this year. Could you send us your sponsorship dossier and the available packs? Best regards." },
@@ -190,6 +194,6 @@ const en: Dict = {
     open: "Open", findContact: "Find a contact", remove: "Remove", contactMissing: "No contact email",
   },
   source: { badUrl: "Invalid or disallowed address.", socialBlocked: "Social networks are never scraped: use \"Social media link\".", unreachable: "Site unreachable.", robots: "The site forbids automated collection (robots.txt).", failed: "The search failed.", noFile: "Choose a file.", tooBig: "File too large (2 MB max).", emptyCsv: "No usable rows (a \"name\" column is required).", noDomain: "No known domain for this company.", noContact: "No contact found." },
-  ai: { budgetBlocked: "Event AI budget exhausted: write manually or raise the budget.", budgetWarn: "80% of the event AI budget used.", failed: "Generation failed. Your previous draft is kept." },
+  ai: { budgetBlocked: "Event AI budget exhausted: write the text yourself or raise the budget.", budgetWarn: "80% of the event AI budget used.", failed: "Generation failed. Your previous draft is kept." },
 };
 export default en;

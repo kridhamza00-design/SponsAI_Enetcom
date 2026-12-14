@@ -4,7 +4,7 @@ import { withOrg, schema as s, db } from "@/db";
 import { gmailApi, gmailMailer, GmailApiError, GmailAuthError } from "@/email/gmail";
 import { parseIncoming, isCandidateReply, type Incoming } from "@/email/mime";
 import { recordInbound, classifyInbound, type Ctx } from "@/server/outreach";
-import { aiReply } from "@/server/autopilot";
+import { runReplyDraft } from "@/server/autopilot";
 import { isSponsorStage } from "@/domain/pipeline";
 import { dayIn, hourIn, previousDay, digestEmail, digestIsEmpty } from "@/domain/digest";
 import type { DigestContent } from "@/db/schema";
@@ -84,7 +84,7 @@ export async function syncGmail(orgId: string): Promise<SyncResult> {
         .from(s.prospects).innerJoin(s.events, eq(s.events.id, s.prospects.eventId)).where(eq(s.prospects.id, t.prospectId)));
       if (!p || (p.mode ?? p.eventMode) !== "autopilot" || !isSponsorStage(p.stage)) continue;
       try {
-        const r = await aiReply(ctx, actor.name, actor.locale, t.eventId, t.prospectId);
+        const r = await runReplyDraft(ctx, actor.name, t.eventId, t.prospectId, actor.locale);
         if (r.sent) res.autoSent++; else if (r.escalated) res.escalated++;
       } catch { res.escalated++; }
     }

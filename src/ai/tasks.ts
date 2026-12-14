@@ -195,10 +195,10 @@ function mockDossier(input: DossierInput, lang: Lang): DossierContent {
   const ev = input.event as { name?: string; city?: string; audienceSize?: number; audienceDescription?: string; startsOn?: string };
   const q = input.qualification;
   return {
-    title: fr ? `${ev.name} × ${input.company.name} — proposition de partenariat` : `${ev.name} × ${input.company.name} — partnership proposal`,
+    title: fr ? `${ev.name} × ${input.company.name} : proposition de partenariat` : `${ev.name} × ${input.company.name}: partnership proposal`,
     intro: input.brief?.pitch ?? "",
     whyYou: input.verifiedFacts.length
-      ? (fr ? `Nous vous proposons ce partenariat car ${lcFirst(input.verifiedFacts[0])}.` : `We are proposing this partnership because ${lcFirst(input.verifiedFacts[0])}.`) + (q.objectives ? (fr ? ` Vous nous avez indiqué viser : ${q.objectives}.` : ` You told us your goal is: ${q.objectives}.`) : "")
+      ? (fr ? `Votre engagement passé nous parle : ${lcFirst(input.verifiedFacts[0])}.` : `Your track record speaks to us: ${lcFirst(input.verifiedFacts[0])}.`) + (q.objectives ? (fr ? ` Vous nous avez indiqué viser : ${q.objectives}.` : ` You told us your goal is: ${q.objectives}.`) : "")
       : (fr ? `Votre activité (${input.company.sector}) rejoint le public de l'événement.` : `Your activity (${input.company.sector}) matches the event audience.`),
     audience: input.brief?.audienceValue ?? String(ev.audienceDescription ?? ""),
     mutualBenefits: input.brief?.valueProps ?? [],

@@ -41,7 +41,7 @@ export default async function SponsorsPage({ params }: { params: Promise<{ id: s
                         <div className="min-w-0"><p className="truncate font-semibold">{co.name}</p><p className="truncate text-xs text-ink-soft/70">{co.sector}</p></div>
                         {mode === "autopilot" ? <Bot className="size-4 shrink-0 text-lilac" aria-label={t.modes.autopilot} /> : null}
                       </div>
-                      <p className="mt-3 text-xl font-semibold tabular-nums">{amount ? formatMoney(amount, ev.currency, locale) : "—"}</p>
+                      {amount ? <p className="mt-3 text-xl font-semibold tabular-nums">{formatMoney(amount, ev.currency, locale)}</p> : <p className="mt-3 text-sm text-ink-soft/70">{t.sponsor.noAmount}</p>}
                       {deal?.status === "signed" && amount ? <Progress className="mt-2" tone="sage" value={received / amount} label={t.sponsor.received} /> : null}
                       <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px]">
                         {escalated ? <span className="chip bg-paper text-blush"><AlertTriangle className="size-3" />{t.sponsor.escalatedBanner}</span>
@@ -53,7 +53,7 @@ export default async function SponsorsPage({ params }: { params: Promise<{ id: s
                   </li>
                 );
               })}
-              {!items.length ? <li className="rounded-3xl border border-dashed border-line p-4 text-center text-xs text-muted">—</li> : null}
+              {!items.length ? <li className="rounded-3xl border border-dashed border-line p-4 text-center text-xs text-muted">{t.sponsor.laneEmpty}</li> : null}
             </ul>
           </section>
         );

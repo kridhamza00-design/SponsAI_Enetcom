@@ -29,7 +29,9 @@
 
 html { background: var(--color-sand); color: var(--color-ink); }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-::selection { background: var(--color-ember-soft); }
+::selection { background: var(--color-ember-soft); color: var(--color-ink); }
+:root { caret-color: var(--color-ember); accent-color: var(--color-ember); }
+input, td, dd { font-variant-numeric: tabular-nums; }
 
 @layer components {
   .h-display { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.05; }
@@ -49,7 +51,7 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   textarea.input { min-height: 6rem; resize: vertical; line-height: 1.5; }
   .label { display: block; font-size: .8rem; font-weight: 600; color: var(--color-ink-soft); margin-bottom: .35rem; }
   .chip { display: inline-flex; align-items: center; gap: .3rem; border-radius: 999px; padding: .15rem .6rem; font-size: .72rem; font-weight: 600; white-space: nowrap; }
-  .eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); }
+  .eyebrow { font-size: .8rem; font-weight: 600; color: var(--color-ink-soft); }
   .link { color: var(--color-ember-deep); font-weight: 600; }
   .link:hover { text-decoration: underline; }
   :focus-visible { outline: 2px solid var(--color-ember); outline-offset: 2px; }

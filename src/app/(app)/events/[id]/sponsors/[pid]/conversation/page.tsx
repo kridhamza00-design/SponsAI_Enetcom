@@ -27,7 +27,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
   const closed = sp.p.stage === "lost";
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
+    <div className="grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] [&>*]:min-w-0">
       <div className="space-y-6">
         <section className="card p-6">
           <h3 className="h-display mb-4 text-2xl">{t.prospect.timeline}</h3>
@@ -44,7 +44,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
             {draft ? (
               <>
                 {draft.escalationReason ? <div className="mb-3"><Alert tone="butter">{t.sponsor.escalatedBanner} : {tk(t, draft.escalationReason)}</Alert></div> : null}
-                <Composer key={`${draft.id}:${draft.revision}`} eventId={id} demoOutbox={!gmail} onRegenerate={mode !== "manual" ? aiDraft : undefined}
+                <Composer key={`${draft.id}:${draft.revision}`} eventId={id} demoOutbox={!gmail} onRegenerate={mode !== "manual" ? aiDraft : undefined} regenerateLabel={mode === "autopilot" ? t.sponsor.aiReplyAuto : undefined}
                   draft={{ id: draft.id, toEmail: draft.toEmail, subject: draft.subject, body: draft.body.trim() ? draft.body : "", revision: draft.revision, approved: draft.approvedHash === draft.contentHash }} />
               </>
             ) : (

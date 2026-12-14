@@ -2,7 +2,7 @@
 import { z } from "zod";
 import path from "node:path";
 import { mkdir, writeFile } from "node:fs/promises";
-import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull } from "drizzle-orm";
 import { withOrg, schema as s, type Tx } from "@/db";
 import { appContext } from "@/lib/context";
 import { contentHash, randomToken, toNumber } from "@/lib/util";
@@ -12,24 +12,11 @@ import { advanceTo, isSponsorStage, type Stage } from "@/domain/pipeline";
 import { relationshipInsight, extractQualification, generateDossier, negotiationCopilot } from "@/ai/tasks";
 import { AIBudgetError, AIOutputError } from "@/ai/client";
 import { loadProspect, upsertDraft, refresh, type Ctx } from "@/server/outreach";
-import { aiReply } from "@/server/autopilot";
+import { runReplyDraft, sponsorContext, dealView, pkgView } from "@/server/autopilot";
 import type { AutopilotMandate, DealLine, DossierContent, SponsorQualification } from "@/db/schema";
 
 const aiErr = (e: unknown) => (e instanceof AIBudgetError ? "ai.budgetBlocked" : e instanceof AIOutputError ? "ai.failed" : "common.error");
 type R = { error?: string; ok?: string };
-
-/* ───────── Shared loaders ───────── */
-async function sponsorContext(tx: Tx, prospectId: string) {
-  const base = await loadProspect(tx, prospectId);
-  const [org] = await tx.select().from(s.organizations).where(eq(s.organizations.id, base.ev.organizationId));
-  const thread = await tx.select().from(s.messages).where(eq(s.messages.prospectId, prospectId)).orderBy(asc(s.messages.createdAt));
-  const [qual] = await tx.select().from(s.qualifications).where(eq(s.qualifications.prospectId, prospectId)).orderBy(desc(s.qualifications.version)).limit(1);
-  const [dossier] = await tx.select().from(s.dossierVersions).where(eq(s.dossierVersions.prospectId, prospectId)).orderBy(desc(s.dossierVersions.version)).limit(1);
-  const [deal] = await tx.select().from(s.deals).where(and(eq(s.deals.prospectId, prospectId), inArray(s.deals.status, ["proposed", "negotiating", "agreed", "signed"]))).orderBy(desc(s.deals.createdAt)).limit(1);
-  const packages = await tx.select().from(s.packages).where(eq(s.packages.eventId, base.ev.id));
-  const benefits = await tx.select().from(s.benefits).where(eq(s.benefits.eventId, base.ev.id));
-  return { ...base, org, thread: thread.filter((m) => m.direction === "inbound" || m.status === "sent"), qual, dossier, deal, packages, benefits };
-}
 
 async function setStage(tx: Tx, ctx: Ctx, p: { id: string; stage: Stage; eventId: string }, to: Stage, summary?: string) {
   const next = advanceTo(p.stage, to);
@@ -37,12 +24,6 @@ async function setStage(tx: Tx, ctx: Ctx, p: { id: string; stage: Stage; eventId
   await tx.update(s.prospects).set({ stage: next, stageChangedAt: new Date() }).where(eq(s.prospects.id, p.id));
   if (summary) await tx.insert(s.activities).values({ organizationId: ctx.orgId, eventId: p.eventId, prospectId: p.id, actorId: ctx.userId, type: "stage", summary });
 }
-
-const pkgView = (pk: typeof s.packages.$inferSelect, benefits: (typeof s.benefits.$inferSelect)[]) => ({
-  name: pk.name, price: toNumber(pk.price),
-  includes: pk.lines.map((l) => { const b = benefits.find((x) => x.id === l.benefitId); return b ? `${l.quantity} × ${b.name}` : null; }).filter((x): x is string => !!x),
-});
-const dealView = (d: typeof s.deals.$inferSelect | undefined) => d ? { title: d.title, status: d.status, proposed: toNumber(d.proposedAmount), contracted: toNumber(d.contractedAmount), inKind: toNumber(d.inKindValue), exclusivity: d.exclusivity, unresolved: d.unresolved } : null;
 
 /* ───────── AI summary of the relationship ───────── */
 export async function refreshInsight(eventId: string, prospectId: string): Promise<R> {
@@ -209,16 +190,12 @@ export async function newBlankDraft(eventId: string, prospectId: string) {
   refresh(eventId);
 }
 
-/** The AI drafts the next reply; in autopilot it may send it within the deal's mandate (see server/autopilot). */
+/** The AI drafts the next reply; in autopilot it may send it within the mandate (see server/autopilot). */
 export async function draftReplyAction(eventId: string, prospectId: string): Promise<R> {
   const { ctx, session, locale } = await appContext();
-  try {
-    const r = await aiReply(ctx, session.name, locale, eventId, prospectId);
-    if (r.error) return { error: r.error };
-    if (r.sent) return { ok: "sponsor.autoSent" };
-  } catch (e) { return { error: aiErr(e) }; }
+  const r = await runReplyDraft(ctx, session.name, eventId, prospectId, locale);
   refresh(eventId);
-  return {};
+  return r;
 }
 
 export async function copilotAction(eventId: string, prospectId: string) {
