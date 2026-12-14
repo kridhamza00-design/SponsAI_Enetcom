@@ -102,13 +102,25 @@ const fr = {
   deals: {
     title: "Accords & revenus", sub: "Proposé, contractualisé et reçu sont toujours distincts.", empty: "Aucun accord pour le moment.", sponsor: "Sponsor", event: "Événement",
     status: { proposed: "Proposé", negotiating: "En négociation", agreed: "Convenu", signed: "Signé", cancelled: "Annulé" },
+    proposed: "Proposé", contracted: "Contractualisé", received: "Reçu", outstanding: "Reste à encaisser", toCollect: "À encaisser", inKind: "En nature", due: "Échéance",
+    proposedSub: "{n} accord(s) non signé(s)", contractedSub: "{n} contrat(s) signé(s)", receivedSub: "{n} versement(s)", overdueSub: "{n} échéance(s) dépassée(s)", noOverdue: "Aucune échéance dépassée",
+    formula: "Proposé : accords pas encore signés. Contractualisé : contrats signés. Reçu : versements enregistrés. Un montant ne passe jamais seul d'une colonne à l'autre.",
+    overdue: "En retard", open: "Ouvrir", allEvents: "Tous les événements", allStatuses: "Tous", ofTarget: "de l'objectif", inKindLine: "Apports en nature valorisés à {v}, comptés à part.",
+    counterparts: "Contreparties", counterpartsSub: "Ce qui reste disponible pour les prochains sponsors.", committed: "Engagées", reserved: "Réservées", left: "Disponibles", exclusive: "Exclusive", soldOut: "Épuisée",
+    ledger: "Derniers versements", noPayments: "Aucun versement enregistré.", emptyEvent: "Aucun accord sur cet événement. Une proposition se prépare depuis la fiche d'un sponsor.", goSponsors: "Voir les sponsors",
+    noMatch: "Aucun accord ne correspond à ce filtre.", filterEvent: "Événement", filterStatus: "Statut", count: "accords",
   },
   settings: {
     title: "Paramètres", account: "Compte", ai: "Intelligence artificielle", provider: "Fournisseur", model: "Modèle", usage: "Consommation IA par événement", operations: "opérations",
     sending: "Envoi et délivrabilité", limits: "Limites de départ : 5 nouveaux destinataires et 10 messages par jour. Une seule relance, approuvée.", suppressions: "Liste d'opposition", noSuppressions: "Aucune opposition enregistrée.",
     mockExplain: "Aucune clé ANTHROPIC_API_KEY : les générations utilisent un moteur de démonstration déterministe. Ajoutez une clé pour activer Claude.",
   },
-  share: { expired: "Ce lien a expiré ou a été révoqué.", from: "Proposé par", confidential: "Document confidentiel destiné à" },
+  share: {
+    expired: "Ce lien a expiré ou a été révoqué.", expiredSub: "Demandez un nouveau lien à l'organisateur de l'événement.", from: "Proposé par", confidential: "Document confidentiel destiné à",
+    preparedFor: "Préparé pour", whyYou: "Pourquoi {company}", audience: "L'audience", benefits: "Ce que nous construisons ensemble", options: "Options de partenariat",
+    activation: "Activation", conditions: "Conditions", questions: "Questions pour vous", nextSteps: "Prochaine étape", validUntil: "Lien valable jusqu'au", version: "Version",
+    print: "Imprimer ou PDF", participants: "participants", poweredBy: "Dossier préparé avec SponsAi",
+  },
   send: {
     alreadySent: "Ce message est déjà envoyé.", notApproved: "La version actuelle n'est pas approuvée.", noRecipient: "Aucun destinataire.", suppressed: "Ce destinataire est sur la liste d'opposition.",
     dailyLimit: "Limite quotidienne de 10 messages atteinte.", newRecipientLimit: "Limite de 5 nouveaux destinataires par jour atteinte.", newReply: "Une nouvelle réponse est arrivée : relisez avant d'envoyer.", uncertain: "Statut d\'envoi incertain : vérifiez la boîte mail avant de réessayer.", failed: "L\'envoi a échoué. Rien n\'est parti.",

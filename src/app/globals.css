@@ -56,6 +56,11 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 }
 
 @media print {
+  @page { margin: 16mm 14mm; }
   .no-print { display: none !important; }
   html, body { background: white; }
+  .print-flat { border: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+  .avoid-break { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .75em; color: var(--color-muted); }
 }
