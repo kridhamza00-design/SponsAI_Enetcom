@@ -55,7 +55,7 @@ export async function sourcePastEvents(eventId: string): Promise<SourceResult> {
         for (const pe of DEMO_PAST_EVENTS) for (const [name, role] of pe.partners) {
           const demo = DEMO_WEB.find((d) => d.name === name);
           const { id } = await upsertPrivateCompany(tx, ctx.orgId, { name, domain: demo?.domain, sector: demo?.sector, city: demo?.city, audienceTags: demo ? [...demo.tags] : [], source: "past_event" });
-          await tx.insert(s.companyFacts).values({ organizationId: ctx.orgId, companyId: id, kind: "sponsorship", statement: `${role === "media" ? "Partenaire média" : role === "supplier" ? "Fournisseur" : "Sponsor"} de ${pe.event}`, year: pe.year, sourceUrl: pe.url, excerpt: `${name} — ${role}`, observedOn: new Date().toISOString().slice(0, 10) });
+          await tx.insert(s.companyFacts).values({ organizationId: ctx.orgId, companyId: id, kind: "sponsorship", statement: `${role === "media" ? "Partenaire média" : role === "supplier" ? "Fournisseur" : "Sponsor"} de ${pe.event}`, year: pe.year, sourceUrl: pe.url, excerpt: `${name} : ${role}`, observedOn: new Date().toISOString().slice(0, 10) });
           count++;
         }
       });

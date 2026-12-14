@@ -5,6 +5,7 @@ import { eq } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 import * as s from "../src/db/schema";
 import { COMPANIES } from "./seed-data";
+import { seedHistory } from "./seed-history";
 import { scoreMatch } from "../src/domain/matching";
 import { contentHash } from "../src/lib/util";
 
@@ -164,6 +165,7 @@ async function main() {
     { organizationId: O, eventId: ev.id, prospectId: medina.id, type: "reply", summary: "Medina Telecom a répondu au dossier", createdAt: daysAgo(2) },
     { organizationId: O, eventId: ev.id, prospectId: atlas.id, type: "reply", summary: "Nouvelle réponse d'Atlas Mobility à qualifier", createdAt: daysAgo(1) },
   ]);
+  await seedHistory(db, O, companyIds);
   console.log("Demo account: demo@sponsai.test / demo1234");
   await sql.end();
 }

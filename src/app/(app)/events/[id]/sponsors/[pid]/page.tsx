@@ -33,7 +33,7 @@ export default async function SponsorSummary({ params }: { params: Promise<{ id:
   const qFields = ["objectives", "audienceSought", "budgetRange", "timeline", "requirements", "decisionProcess"] as const;
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
+    <div className="grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] [&>*]:min-w-0">
       <div className="space-y-6">
         <section className="card p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">

@@ -109,7 +109,7 @@ export default async function EventOverview({ params }: { params: Promise<{ id: 
                   <div key={p.id} className={`rounded-2xl p-4 ${tones[i % tones.length]}`}>
                     <div className="flex items-start justify-between gap-2"><h3 className="font-semibold">{p.name}</h3>
                       <form action={deletePackage.bind(null, id, p.id)}><button className="text-ink/40 hover:text-ember" aria-label={t.common.delete}><Trash2 className="size-4" /></button></form></div>
-                    <p className="h-display mt-1 text-3xl">{money(p.price)}</p>
+                    <p className="mt-1 text-2xl font-semibold tracking-tight tabular-nums">{money(p.price)}</p>
                     {p.description ? <p className="mt-1 text-xs text-ink-soft">{p.description}</p> : null}
                     <ul className="mt-3 space-y-1 text-sm">{p.lines.map((l) => <li key={l.benefitId}>· {l.quantity > 1 ? `${l.quantity} × ` : ""}{bName(l.benefitId)}</li>)}</ul>
                     <p className="mt-3 text-xs text-ink-soft">{t.offer.margin} : {money(toNumber(p.price) - cost)}</p>

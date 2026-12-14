@@ -40,8 +40,15 @@
     {
       "idx": 5,
       "version": "7",
-      "when": 1797286621890,
-      "tag": "0005_share_page",
+      "when": 1797286610118,
+      "tag": "0005_autopilot_digest",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797286611118,
+      "tag": "0006_share_page",
       "breakpoints": true
     }
   ]
