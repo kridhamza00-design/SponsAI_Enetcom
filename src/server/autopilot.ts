@@ -33,12 +33,14 @@ export const dealView = (d: typeof s.deals.$inferSelect | undefined) => d ? { ti
  * Autopilot: sent only if a mandate exists, the AI says it stays within it, the amount is inside the
  * bounds (checked here, not trusted from the model) and nothing calls for a human. Otherwise it escalates.
  */
-export async function runReplyDraft(ctx: Ctx, senderName: string, eventId: string, prospectId: string, locale: "fr" | "en"): Promise<{ error?: string; ok?: string }> {
+export type ReplyDraftResult = { error?: string; ok?: string; sent?: boolean; escalated?: string | null };
+export async function runReplyDraft(ctx: Ctx, senderName: string, eventId: string, prospectId: string, locale: "fr" | "en"): Promise<ReplyDraftResult> {
   const c = await withOrg(ctx, (tx) => sponsorContext(tx, prospectId));
   const mode = c.p.modeOverride ?? c.ev.negotiationMode;
   const mandate = mode === "autopilot" ? c.p.mandate : null;
+  const fr = locale === "fr";
   let draftId: string;
-  let auto = false;
+  let reason: string | null = null;
   try {
     const { data } = await draftConversationReply(ctx, eventId, {
       orgName: c.org.name, senderName, company: c.co.name, mandate, deal: dealView(c.deal),
@@ -47,30 +49,37 @@ export async function runReplyDraft(ctx: Ctx, senderName: string, eventId: strin
     }, locale);
     const amountOk = data.proposedAmount === null || (!!mandate && data.proposedAmount >= mandate.minPrice && data.proposedAmount <= mandate.maxDealValue);
     const lastIn = [...c.thread].reverse().find((m) => m.direction === "inbound");
-    const unreadLanguage = lastIn?.classificationConfidence === "low";
-    const reason = mode !== "autopilot" ? null
-      : !mandate ? "Aucun mandat défini pour ce sponsor"
-      : data.escalate ? data.escalationReason || "Décision humaine requise"
-      : !data.withinMandate ? "La meilleure réponse sort du mandat"
-      : !amountOk ? `Montant proposé (${data.proposedAmount}) hors mandat`
-      : unreadLanguage ? "Réponse ambiguë ou lecture incertaine"
-      : c.deal?.status === "agreed" ? "Accord prêt à signer : l'autopilote ne signe jamais"
+    reason = mode !== "autopilot" ? null
+      : !mandate ? (fr ? "Aucun mandat défini pour ce sponsor" : "No mandate set for this sponsor")
+      : data.escalate ? data.escalationReason || (fr ? "Décision humaine requise" : "Needs a human decision")
+      : !data.withinMandate ? (fr ? "La meilleure réponse sort du mandat" : "The best reply falls outside the mandate")
+      : !amountOk ? (fr ? `Montant proposé (${data.proposedAmount}) hors mandat` : `Proposed amount (${data.proposedAmount}) outside the mandate`)
+      : lastIn?.classificationConfidence === "low" ? (fr ? "Réponse ambiguë ou lecture incertaine" : "Ambiguous reply or uncertain reading")
+      : lastIn && (lastIn.classification === "refusal" || lastIn.classification === "unsubscribe") ? (fr ? "Le sponsor a refusé ou demandé l'arrêt" : "The sponsor declined or asked to stop")
+      : c.deal?.status === "agreed" || c.deal?.status === "signed" ? (fr ? "Accord prêt à signer : l'autopilote ne signe jamais" : "Deal ready to sign: the autopilot never signs")
       : null;
-    auto = mode === "autopilot" && reason === null;
     const m = await upsertDraft(ctx, prospectId, "negotiation", c.p.contactEmail, data.subject, data.body, { escalationReason: reason });
     draftId = m.id;
   } catch (e) { return { error: aiErr(e) }; }
 
-  if (auto) {
-    await withOrg(ctx, async (tx) => {
-      const [m] = await tx.select().from(s.messages).where(eq(s.messages.id, draftId));
-      await tx.update(s.messages).set({ approvedHash: m.contentHash, approvedAt: new Date(), status: "approved" }).where(eq(s.messages.id, draftId));
-    });
-    const r = await sendMessageInternal(ctx, senderName, eventId, draftId, { byAi: true });
-    if (r.error) return { error: r.error[0] };
-    return { ok: "sponsor.autoSent" };
+  if (mode !== "autopilot") { refresh(eventId); return {}; }
+  if (reason) {
+    // Logged so the daily digest can list what the autopilot handed back.
+    await withOrg(ctx, (tx) => tx.insert(s.activities).values({ organizationId: ctx.orgId, eventId, prospectId, type: "autopilot_escalated", summary: `${fr ? "L'autopilote a rendu la main" : "The autopilot handed back"} (${c.co.name}) : ${reason}` }));
+    refresh(eventId);
+    return { escalated: reason };
   }
-  refresh(eventId);
-  return {};
+  await withOrg(ctx, async (tx) => {
+    const [m] = await tx.select().from(s.messages).where(eq(s.messages.id, draftId));
+    await tx.update(s.messages).set({ approvedHash: m.contentHash, approvedAt: new Date(), status: "approved" }).where(eq(s.messages.id, draftId));
+  });
+  const r = await sendMessageInternal(ctx, senderName, eventId, draftId, { byAi: true });
+  if (r.error) {
+    // A send-time check failed (daily limit, opt-out, new reply): keep the draft and hand it back.
+    // An uncertain delivery stays as it is so a member checks the mailbox before anything else goes out.
+    if (r.error[0] !== "send.uncertain") await withOrg(ctx, (tx) => tx.update(s.messages).set({ status: "draft", approvedHash: null, approvedAt: null, escalationReason: r.error![0] }).where(eq(s.messages.id, draftId)));
+    return { error: r.error[0], escalated: r.error[0] };
+  }
+  return { ok: "sponsor.autoSent", sent: true };
 }
 

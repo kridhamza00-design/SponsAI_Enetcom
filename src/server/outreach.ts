@@ -2,11 +2,12 @@ import "server-only";
 import { and, eq, gte, desc, ne, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { withOrg, schema as s, type Tx } from "@/db";
-import { contentHash, randomToken } from "@/lib/util";
+import { contentHash } from "@/lib/util";
 import { preSendCheck } from "@/domain/outreach";
 import { advanceTo, type Stage } from "@/domain/pipeline";
 import { classifyReply } from "@/ai/tasks";
 import { getMailer } from "@/email";
+import { unsubscribeUrl } from "@/lib/unsubscribe";
 
 /* Internal helpers that take an explicit org context. Never export these from a "use server" file:
    that would let a browser call them with an arbitrary organisation id. */
@@ -54,10 +55,10 @@ export async function sendMessageInternal(ctx: Ctx, actorName: string, eventId: 
     if (errors.length) return { error: errors };
     const idem = `${m.id}:${m.revision}`;
     await tx.update(s.messages).set({ idempotencyKey: idem }).where(eq(s.messages.id, m.id));
-    const [prevThread] = await tx.select({ k: s.messages.threadKey }).from(s.messages).where(and(eq(s.messages.prospectId, p.id), sql`${s.messages.threadKey} is not null`)).limit(1);
+    const [prevThread] = await tx.select({ k: s.messages.threadKey }).from(s.messages).where(and(eq(s.messages.prospectId, p.id), sql`${s.messages.threadKey} is not null`)).orderBy(desc(s.messages.createdAt)).limit(1);
     const { mailer, from } = await getMailer(tx, ctx.orgId);
     const [org] = await tx.select().from(s.organizations).where(eq(s.organizations.id, ctx.orgId));
-    const res = await mailer.send({ from: from ?? "outbox@sponsai.local", fromName: `${org.name} via SponsAi`, to: m.toEmail!, subject: m.subject ?? "", body: m.body, threadKey: prevThread?.k ?? null, unsubscribeUrl: `${process.env.APP_URL ?? "http://localhost:3000"}/u/${randomToken(12)}` });
+    const res = await mailer.send({ from: from ?? "outbox@sponsai.local", fromName: `${org.name} via SponsAi`, to: m.toEmail!, subject: m.subject ?? "", body: m.body, threadKey: prevThread?.k ?? null, unsubscribeUrl: unsubscribeUrl(ctx.orgId, m.toEmail!) });
     if (res.status !== "sent") {
       await tx.update(s.messages).set({ status: res.status }).where(eq(s.messages.id, m.id));
       return { error: [res.status === "uncertain" ? "send.uncertain" : "send.failed"] };

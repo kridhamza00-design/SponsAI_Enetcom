@@ -58,6 +58,8 @@ export const organizations = pgTable("organizations", {
   currency: text("currency").notNull().default("TND"),
   timezone: text("timezone").notNull().default("Africa/Tunis"),
   plan: text("plan").notNull().default("trial"),
+  /** Email the daily autopilot digest to every member (only when a mailbox is connected). */
+  autopilotDigest: boolean("autopilot_digest").notNull().default(true),
   createdAt: created(),
 });
 
@@ -395,3 +397,19 @@ export const integrations = pgTable("integrations", {
   lastSyncAt: timestamp("last_sync_at", { withTimezone: true }),
   createdAt: created(),
 }, (t) => [uniqueIndex("integrations_org_provider_uq").on(t.organizationId, t.provider)]);
+
+/** What the autopilot did in a day, per organisation. Built once a day; emailed to members when a mailbox is connected. */
+export type DigestContent = {
+  sent: { prospectId: string; eventId: string; company: string; subject: string | null; amount: number | null; at: string }[];
+  escalated: { prospectId: string; eventId: string; company: string; reason: string; at: string }[];
+  waiting: { prospectId: string; eventId: string; company: string; since: string }[];
+};
+export const autopilotDigests = pgTable("autopilot_digests", {
+  id: id(),
+  organizationId: orgId(),
+  day: date("day").notNull(),
+  content: jsonb("content").$type<DigestContent>().notNull(),
+  emailedTo: jsonb("emailed_to").$type<string[]>().notNull().default([]),
+  emailedAt: timestamp("emailed_at", { withTimezone: true }),
+  createdAt: created(),
+}, (t) => [uniqueIndex("autopilot_digests_org_day_uq").on(t.organizationId, t.day)]);
