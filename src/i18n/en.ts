@@ -116,7 +116,11 @@ const en: Dict = {
     dailyLimit: "Daily limit of 10 messages reached.", newRecipientLimit: "Daily limit of 5 new recipients reached.", newReply: "A new reply arrived: review before sending.", uncertain: "Delivery status unknown: check the mailbox before trying again.", failed: "Sending failed. Nothing was sent.",
   },
   sponsor: {
-    yourReply: "Your reply",     staleInsight: "New exchanges since this summary. Refresh it.", confirmedV: "Confirmed, v", 
+    available: "Available", quantity: "Quantity", amount: "Amount", agreedHint: "Record the amount you both agreed on. Counterparts stay reserved for this sponsor.", cancelHint: "Releases the reserved counterparts. You can start a new proposal afterwards.", cancelledNote: "This deal was cancelled.",
+        dossierStatus: { draft: "Draft", approved: "Approved", sent: "Sent" }, onePerLine: "one per line",
+    d: { title: "Title", intro: "Introduction", whyYou: "Why you", audience: "Audience", options: "Options", mutualBenefits: "Mutual benefits", activation: "Activation ideas", limits: "Limits", questions: "Open questions", nextSteps: "Next steps" },
+    approveDossierHint: "Read the dossier, fix what needs fixing, then approve it. An approved version can no longer change.", sendDossierHint: "SponsAi creates a 14-day link and prepares the email in the Conversation page, where you approve and send it.",
+        yourReply: "Your reply",     staleInsight: "New exchanges since this summary. Refresh it.", confirmedV: "Confirmed, v", 
     lanes: { qualifying: "Qualifying", dossier: "Dossier", negotiation: "Negotiation", won: "Signed" },
     emptyTitle: "No sponsor yet", emptySub: "A company appears here only once it replies with interest. Start in Prospection.",
     tabs: { summary: "Summary", conversation: "Conversation", dossier: "Dossier", deal: "Deal & payments" },

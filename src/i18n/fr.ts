@@ -114,7 +114,11 @@ const fr = {
     dailyLimit: "Limite quotidienne de 10 messages atteinte.", newRecipientLimit: "Limite de 5 nouveaux destinataires par jour atteinte.", newReply: "Une nouvelle réponse est arrivée : relisez avant d'envoyer.", uncertain: "Statut d\'envoi incertain : vérifiez la boîte mail avant de réessayer.", failed: "L\'envoi a échoué. Rien n\'est parti.",
   },
   sponsor: {
-    yourReply: "Votre réponse",     staleInsight: "De nouveaux échanges depuis ce résumé. Actualisez-le.", confirmedV: "Confirmée, v", 
+    available: "Disponible", quantity: "Quantité", amount: "Montant", agreedHint: "Enregistrez le montant convenu des deux côtés. Les contreparties restent réservées à ce sponsor.", cancelHint: "Libère les contreparties réservées. Vous pourrez ensuite faire une nouvelle proposition.", cancelledNote: "Cet accord a été annulé.",
+        dossierStatus: { draft: "Brouillon", approved: "Approuvé", sent: "Envoyé" }, onePerLine: "un par ligne",
+    d: { title: "Titre", intro: "Introduction", whyYou: "Pourquoi vous", audience: "Public", options: "Options", mutualBenefits: "Bénéfices mutuels", activation: "Idées d'activation", limits: "Limites", questions: "Questions ouvertes", nextSteps: "Prochaines étapes" },
+    approveDossierHint: "Relisez le dossier, corrigez ce qui doit l'être, puis approuvez-le. Une version approuvée ne change plus.", sendDossierHint: "SponsAi crée un lien valable 14 jours et prépare l'e-mail dans la page Conversation, où vous l'approuvez et l'envoyez.",
+        yourReply: "Votre réponse",     staleInsight: "De nouveaux échanges depuis ce résumé. Actualisez-le.", confirmedV: "Confirmée, v", 
     lanes: { qualifying: "Qualification", dossier: "Dossier", negotiation: "Négociation", won: "Signé" },
     emptyTitle: "Aucun sponsor pour l'instant", emptySub: "Une entreprise n'apparaît ici qu'après une réponse intéressée. Commencez par la Prospection.",
     tabs: { summary: "Résumé", conversation: "Conversation", dossier: "Dossier", deal: "Accord et versements" },

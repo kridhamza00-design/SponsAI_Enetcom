@@ -70,3 +70,17 @@ describe("money and hashing", () => {
   it("sums decimals without float drift", () => expect(sumMoney(["0.1", "0.2", 1000.005])).toBe(1000.305));
   it("hash changes with content", () => expect(contentHash("a", "b")).not.toBe(contentHash("a", "c")));
 });
+
+import { advanceTo, isSponsorStage } from "@/domain/pipeline";
+describe("sponsor stages", () => {
+  it("only moves forward and never leaves lost", () => {
+    expect(advanceTo("negotiation", "qualification")).toBe("negotiation");
+    expect(advanceTo("interested", "dossier_sent")).toBe("dossier_sent");
+    expect(advanceTo("lost", "signed")).toBe("lost");
+  });
+  it("shows a company in Sponsors only after confirmed interest", () => {
+    expect(isSponsorStage("reply_to_qualify")).toBe(false);
+    expect(isSponsorStage("interested")).toBe(true);
+    expect(isSponsorStage("lost")).toBe(false);
+  });
+});
