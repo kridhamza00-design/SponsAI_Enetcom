@@ -18,8 +18,18 @@ function appSql() {
   return globalForDb.appSql;
 }
 
-/** Runtime database handle. Private tables are invisible unless accessed through withOrg(). */
-export const db: DB = drizzle(appSql(), { schema });
+let instance: DB | undefined;
+/**
+ * Runtime database handle. Private tables are invisible unless accessed through withOrg().
+ * Connects on first use, so `next build` runs without a database.
+ */
+export const db: DB = new Proxy({} as DB, {
+  get(_, key) {
+    instance ??= drizzle(appSql(), { schema });
+    const value = Reflect.get(instance, key);
+    return typeof value === "function" ? value.bind(instance) : value;
+  },
+});
 
 export type OrgContext = { orgId: string; userId: string };
 

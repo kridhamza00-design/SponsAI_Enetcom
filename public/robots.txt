@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /share/
+Disallow: /u/
+Disallow: /invite/

@@ -21,7 +21,8 @@ COPY scripts ./scripts
 COPY src/db ./src/db
 COPY src/domain ./src/domain
 COPY src/lib/util.ts ./src/lib/util.ts
-CMD ["sh", "-c", "npx tsx scripts/migrate.ts && npx tsx scripts/seed.ts"]
+# SEED_DEMO=0 skips the demo account and sample data (production).
+CMD ["sh", "-c", "npx tsx scripts/migrate.ts && if [ \"${SEED_DEMO:-1}\" != \"0\" ]; then npx tsx scripts/seed.ts; fi"]
 
 FROM node:22-alpine AS app
 WORKDIR /app

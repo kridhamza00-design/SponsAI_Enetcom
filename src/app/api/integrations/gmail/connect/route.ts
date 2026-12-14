@@ -12,7 +12,7 @@ export async function GET() {
   if (!gmailConfigured()) return back("not_configured");
   const state = randomToken(24);
   (await cookies()).set("gmail_oauth", `${state}.${session.orgId}`, {
-    httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/api/integrations/gmail", maxAge: 600,
+    httpOnly: true, secure: (process.env.APP_URL ?? "").startsWith("https://"), sameSite: "lax", path: "/api/integrations/gmail", maxAge: 600,
   });
   return new Response(null, { status: 303, headers: { location: gmailAuthUrl(state) } });
 }

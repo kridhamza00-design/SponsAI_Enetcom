@@ -120,6 +120,13 @@ const en: Dict = {
   deals: {
     title: "Deals & revenue", sub: "Proposed, contracted and received are always kept separate.", empty: "No deals yet.", sponsor: "Sponsor", event: "Event",
     status: { proposed: "Proposed", negotiating: "Negotiating", agreed: "Agreed", signed: "Signed", cancelled: "Cancelled" },
+    proposed: "Proposed", contracted: "Contracted", received: "Received", outstanding: "Still to collect", toCollect: "To collect", inKind: "In kind", due: "Due",
+    proposedSub: "{n} unsigned deal(s)", contractedSub: "{n} signed contract(s)", receivedSub: "{n} payment(s)", overdueSub: "{n} past due", noOverdue: "Nothing past due",
+    formula: "Proposed: deals not signed yet. Contracted: signed contracts. Received: recorded payments. An amount never moves from one column to the next on its own.",
+    overdue: "Past due", open: "Open", allEvents: "All events", allStatuses: "All", ofTarget: "of target", inKindLine: "In-kind contributions valued at {v}, counted apart.",
+    counterparts: "Counterparts", counterpartsSub: "What is still available for the next sponsors.", committed: "Committed", reserved: "Reserved", left: "Available", exclusive: "Exclusive", soldOut: "Sold out",
+    ledger: "Latest payments", noPayments: "No payments recorded.", emptyEvent: "No deals on this event yet. You prepare a proposal from a sponsor's page.", goSponsors: "See sponsors",
+    noMatch: "No deal matches this filter.", filterEvent: "Event", filterStatus: "Status", count: "deals",
   },
   settings: {
     title: "Settings", account: "Account", ai: "Artificial intelligence", provider: "Provider", model: "Model", usage: "AI usage per event", operations: "operations",
@@ -149,8 +156,12 @@ const en: Dict = {
     usageTable: { perEvent: "Budget per event:", event: "Event", ops: "Operations", cost: "Cost", budget: "Budget", total: "Total", empty: "No generations yet.", outside: "No event" },
     optOut: { add: "Add an address", email: "Email", reason: "Reason (optional)", remove: "Remove", invalid: "Invalid email address.", sub: "These addresses never receive an email. Every message carries an unsubscribe link that adds the address here." },
   },
-
-  share: { expired: "This link has expired or was revoked.", from: "Proposed by", confidential: "Confidential document for" },
+  share: {
+    expired: "This link has expired or was revoked.", expiredSub: "Ask the event organiser for a new link.", from: "Proposed by", confidential: "Confidential document for",
+    preparedFor: "Prepared for", whyYou: "Why {company}", audience: "The audience", benefits: "What we build together", options: "Partnership options",
+    activation: "Activation", conditions: "Terms", questions: "Questions for you", nextSteps: "Next step", validUntil: "Link valid until", version: "Version",
+    print: "Print or PDF", participants: "participants", poweredBy: "Proposal prepared with SponsAi",
+  },
   send: {
     alreadySent: "This message was already sent.", notApproved: "The current version is not approved.", noRecipient: "No recipient.", suppressed: "This recipient is on the opt-out list.",
     dailyLimit: "Daily limit of 10 messages reached.", newRecipientLimit: "Daily limit of 5 new recipients reached.", newReply: "A new reply arrived: review before sending.", uncertain: "Delivery status unknown: check the mailbox before trying again.", failed: "Sending failed. Nothing was sent.",
