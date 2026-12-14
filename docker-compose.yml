@@ -1,0 +1,56 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: sponsai
+      POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:-sponsai}
+      POSTGRES_DB: sponsai
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      # Reachable from this machine only, for psql or a GUI client. Never exposed to the network.
+      - "127.0.0.1:5433:5432"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sponsai -d sponsai"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build: { context: ., target: migrator }
+    environment:
+      DATABASE_ADMIN_URL: postgres://sponsai:${DB_OWNER_PASSWORD:-sponsai}@db:5432/sponsai
+      DATABASE_URL: postgres://sponsai_app:${DB_APP_PASSWORD:-sponsai_app}@db:5432/sponsai
+      ALLOW_APP_ROLE_PASSWORD: "1"
+      SEED_DEMO: ${SEED_DEMO:-1}
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  app:
+    build: { context: ., target: app }
+    environment:
+      DATABASE_URL: postgres://sponsai_app:${DB_APP_PASSWORD:-sponsai_app}@db:5432/sponsai
+      SESSION_SECRET: ${SESSION_SECRET:-change-me-in-production-please-32-chars-min}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-5}
+      AI_BUDGET_TND_PER_EVENT: ${AI_BUDGET_TND_PER_EVENT:-10}
+      AI_USD_TO_TND: ${AI_USD_TO_TND:-3.1}
+      UPLOAD_DIR: /app/uploads
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      INTEGRATIONS_KEY: ${INTEGRATIONS_KEY:-}
+      JOBS_INTERVAL_SECONDS: ${JOBS_INTERVAL_SECONDS:-120}
+    volumes:
+      - uploads:/app/uploads
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    restart: unless-stopped
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+volumes:
+  pgdata:
+  uploads:
