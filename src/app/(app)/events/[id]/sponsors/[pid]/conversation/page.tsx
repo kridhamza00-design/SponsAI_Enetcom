@@ -11,6 +11,7 @@ import { ReplyLogger } from "@/components/outreach/reply-logger";
 import { Copilot } from "@/components/sponsors/copilot";
 import { ActionButton } from "@/components/ui/action-button";
 import { Alert } from "@/components/ui/bits";
+import { tk } from "@/i18n/lookup";
 import { draftReplyAction, newBlankDraft } from "@/app/actions/sponsors";
 
 export default async function ConversationPage({ params }: { params: Promise<{ id: string; pid: string }> }) {
@@ -42,7 +43,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
             <h3 className="h-display mb-4 text-2xl">{t.sponsor.yourReply}</h3>
             {draft ? (
               <>
-                {draft.escalationReason ? <div className="mb-3"><Alert tone="butter">{t.sponsor.escalatedBanner} : {draft.escalationReason}</Alert></div> : null}
+                {draft.escalationReason ? <div className="mb-3"><Alert tone="butter">{t.sponsor.escalatedBanner} : {tk(t, draft.escalationReason)}</Alert></div> : null}
                 <Composer key={`${draft.id}:${draft.revision}`} eventId={id} demoOutbox={!gmail} onRegenerate={mode !== "manual" ? aiDraft : undefined}
                   draft={{ id: draft.id, toEmail: draft.toEmail, subject: draft.subject, body: draft.body.trim() ? draft.body : "", revision: draft.revision, approved: draft.approvedHash === draft.contentHash }} />
               </>

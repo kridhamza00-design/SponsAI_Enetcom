@@ -9,9 +9,10 @@ import { contentHash, randomToken, toNumber } from "@/lib/util";
 import { heldByBenefit } from "@/lib/capacity";
 import { checkCapacity, type Capacity } from "@/domain/deals";
 import { advanceTo, isSponsorStage, type Stage } from "@/domain/pipeline";
-import { relationshipInsight, extractQualification, generateDossier, negotiationCopilot, draftConversationReply } from "@/ai/tasks";
+import { relationshipInsight, extractQualification, generateDossier, negotiationCopilot } from "@/ai/tasks";
 import { AIBudgetError, AIOutputError } from "@/ai/client";
-import { loadProspect, upsertDraft, sendMessageInternal, refresh, type Ctx } from "@/server/outreach";
+import { loadProspect, upsertDraft, refresh, type Ctx } from "@/server/outreach";
+import { aiReply } from "@/server/autopilot";
 import type { AutopilotMandate, DealLine, DossierContent, SponsorQualification } from "@/db/schema";
 
 const aiErr = (e: unknown) => (e instanceof AIBudgetError ? "ai.budgetBlocked" : e instanceof AIOutputError ? "ai.failed" : "common.error");
@@ -208,49 +209,14 @@ export async function newBlankDraft(eventId: string, prospectId: string) {
   refresh(eventId);
 }
 
-/**
- * The AI drafts the next reply. Hybrid/manual: it stays a draft for a member to approve.
- * Autopilot: sent only if a mandate exists, the AI says it stays within it, the amount is inside the
- * bounds (checked here, not trusted from the model) and nothing calls for a human. Otherwise it escalates.
- */
+/** The AI drafts the next reply; in autopilot it may send it within the deal's mandate (see server/autopilot). */
 export async function draftReplyAction(eventId: string, prospectId: string): Promise<R> {
   const { ctx, session, locale } = await appContext();
-  const c = await withOrg(ctx, (tx) => sponsorContext(tx, prospectId));
-  const mode = c.p.modeOverride ?? c.ev.negotiationMode;
-  const mandate = mode === "autopilot" ? c.p.mandate : null;
-  let draftId: string;
-  let auto = false;
   try {
-    const { data } = await draftConversationReply(ctx, eventId, {
-      orgName: c.org.name, senderName: session.name, company: c.co.name, mandate, deal: dealView(c.deal),
-      packages: c.packages.map((pk) => pkgView(pk, c.benefits)), limits: c.ev.brief?.negotiationLimits ?? [],
-      thread: c.thread.slice(-12).map((m) => ({ direction: m.direction, subject: m.subject, body: m.body.slice(0, 4000) })),
-    }, locale);
-    const amountOk = data.proposedAmount === null || (!!mandate && data.proposedAmount >= mandate.minPrice && data.proposedAmount <= mandate.maxDealValue);
-    const lastIn = [...c.thread].reverse().find((m) => m.direction === "inbound");
-    const unreadLanguage = lastIn?.classificationConfidence === "low";
-    const reason = mode !== "autopilot" ? null
-      : !mandate ? "Aucun mandat défini pour ce sponsor"
-      : data.escalate ? data.escalationReason || "Décision humaine requise"
-      : !data.withinMandate ? "La meilleure réponse sort du mandat"
-      : !amountOk ? `Montant proposé (${data.proposedAmount}) hors mandat`
-      : unreadLanguage ? "Réponse ambiguë ou lecture incertaine"
-      : c.deal?.status === "agreed" ? "Accord prêt à signer : l'autopilote ne signe jamais"
-      : null;
-    auto = mode === "autopilot" && reason === null;
-    const m = await upsertDraft(ctx, prospectId, "negotiation", c.p.contactEmail, data.subject, data.body, { escalationReason: reason });
-    draftId = m.id;
+    const r = await aiReply(ctx, session.name, locale, eventId, prospectId);
+    if (r.error) return { error: r.error };
+    if (r.sent) return { ok: "sponsor.autoSent" };
   } catch (e) { return { error: aiErr(e) }; }
-
-  if (auto) {
-    await withOrg(ctx, async (tx) => {
-      const [m] = await tx.select().from(s.messages).where(eq(s.messages.id, draftId));
-      await tx.update(s.messages).set({ approvedHash: m.contentHash, approvedAt: new Date(), status: "approved" }).where(eq(s.messages.id, draftId));
-    });
-    const r = await sendMessageInternal(ctx, session.name, eventId, draftId, { byAi: true });
-    if (r.error) return { error: r.error[0] };
-    return { ok: "sponsor.autoSent" };
-  }
   refresh(eventId);
   return {};
 }
