@@ -43,7 +43,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
             {draft ? (
               <>
                 {draft.escalationReason ? <div className="mb-3"><Alert tone="butter">{t.sponsor.escalatedBanner} : {draft.escalationReason}</Alert></div> : null}
-                <Composer key={`${draft.id}:${draft.revision}`} eventId={id} demoOutbox={!gmail} onRegenerate={mode !== "manual" ? aiDraft : undefined}
+                <Composer key={`${draft.id}:${draft.revision}`} eventId={id} demoOutbox={!gmail} onRegenerate={mode !== "manual" ? aiDraft : undefined} regenerateLabel={mode === "autopilot" ? t.sponsor.aiReplyAuto : undefined}
                   draft={{ id: draft.id, toEmail: draft.toEmail, subject: draft.subject, body: draft.body.trim() ? draft.body : "", revision: draft.revision, approved: draft.approvedHash === draft.contentHash }} />
               </>
             ) : (
