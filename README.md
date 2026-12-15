@@ -200,3 +200,19 @@ npm test                      # unit tests plus row-level security checks agains
 ```
 
 The admin role (`DATABASE_ADMIN_URL`) must be a superuser or the table owner with row-level security bypass, as the Docker `sponsai` role is. The app itself only connects as `sponsai_app`, which sees one organisation's rows at a time.
+
+## Database export
+
+`database/` holds two plain SQL exports of Postgres 16, made with `pg_dump --no-owner --no-privileges`:
+
+- `sponsai_schema.sql`: tables, enums, functions and row-level security policies, no data.
+- `sponsai_demo.sql`: the same schema plus the demo data (demo account `demo@sponsai.test` / `demo1234`, three events, sponsors, deals and payments).
+
+They are for reading and for the course hand-in. The source of truth stays `drizzle/`, applied by the `migrate` service. To load the demo export into an empty database:
+
+```bash
+createdb sponsai_demo
+psql -d sponsai_demo -f database/sponsai_demo.sql
+```
+
+The export leaves out grants, so a restored copy has no `sponsai_app` role. Use `docker compose up` for a working app.
