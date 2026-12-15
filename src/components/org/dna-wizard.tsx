@@ -17,6 +17,8 @@ export function DnaWizard({ orgName: initialName, dna: initial, summary: initial
   const [step, setStep] = useState(startStep);
   const [dna, setDna] = useState<OrgDna>({ pastSponsorList: [], partnerTypes: [], excludedSectors: [], ...initial });
   const [orgName, setOrgName] = useState(initialName);
+  // Raw text of the comma-separated field, so typing "Tabac, " keeps the comma and space.
+  const [excludedText, setExcludedText] = useState((initial.excludedSectors ?? []).join(", "));
   const [summary, setSummary] = useState<DnaSummary | null>(initialSummary);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -109,7 +111,7 @@ export function DnaWizard({ orgName: initialName, dna: initial, summary: initial
             {text("mission", t.dna.mission, { area: true })}
             {text("values", t.dna.values, { area: true })}
             <Field label={t.dna.excluded}>
-              <input className="input" value={(dna.excludedSectors ?? []).join(", ")} onChange={(e) => set("excludedSectors", e.target.value.split(",").map((x) => x.trim()).filter(Boolean))} />
+              <input className="input" value={excludedText} onChange={(e) => { setExcludedText(e.target.value); set("excludedSectors", e.target.value.split(",").map((x) => x.trim()).filter(Boolean)); }} />
             </Field>
           </div>
         )}
