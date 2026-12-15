@@ -35,6 +35,8 @@ services:
       SESSION_SECRET: ${SESSION_SECRET:-change-me-in-production-please-32-chars-min}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-5}
+      BRAVE_API_KEY: ${BRAVE_API_KEY:-}
+      HUNTER_API_KEY: ${HUNTER_API_KEY:-}
       AI_BUDGET_TND_PER_EVENT: ${AI_BUDGET_TND_PER_EVENT:-10}
       AI_USD_TO_TND: ${AI_USD_TO_TND:-3.1}
       UPLOAD_DIR: /app/uploads

@@ -154,6 +154,8 @@ Every email carries an unsubscribe link. A click adds the address to the organis
 | `APP_PORT` | `3000` | Host port for the app without the production overlay |
 | `ANTHROPIC_API_KEY` | empty | Claude API key. Empty runs the demo AI |
 | `ANTHROPIC_MODEL` | `claude-opus-5-5` | Claude model |
+| `BRAVE_API_KEY` | empty | Brave Search API key for the web search sponsor source. Empty returns demo results |
+| `HUNTER_API_KEY` | empty | Hunter.io key to find contact emails. Empty returns demo contacts |
 | `AI_BUDGET_TND_PER_EVENT` | `10` | AI spending cap per event, in TND |
 | `AI_USD_TO_TND` | `3.1` | Rate used to convert AI costs |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | empty | Gmail OAuth client. Empty keeps the demo outbox |
