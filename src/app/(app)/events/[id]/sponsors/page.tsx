@@ -7,8 +7,8 @@ import { SPONSOR_LANES } from "@/domain/pipeline";
 import { Empty, Progress } from "@/components/ui/bits";
 import { cx, daysBetween, formatMoney, toNumber } from "@/lib/util";
 
-const LANE_BG = { qualifying: "bg-butter-soft", dossier: "bg-peach-soft", negotiation: "bg-blush-soft", won: "bg-sage-soft" } as const;
-const LANE_DOT = { qualifying: "bg-butter", dossier: "bg-ember", negotiation: "bg-blush", won: "bg-sage" } as const;
+const LANE_BG = { qualifying: "bg-sky-pastel", dossier: "bg-lilac-pastel", negotiation: "bg-lemon", won: "bg-olive" } as const;
+const LANE_DOT = { qualifying: "bg-sky-deep", dossier: "bg-lilac-deep", negotiation: "bg-lemon-deep", won: "bg-olive-deep" } as const;
 
 export default async function SponsorsPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -36,18 +36,18 @@ export default async function SponsorsPage({ params }: { params: Promise<{ id: s
                 const mode = p.modeOverride ?? ev.negotiationMode;
                 return (
                   <li key={p.id}>
-                    <Link href={`/events/${id}/sponsors/${p.id}`} className={cx("block rounded-3xl p-4 transition hover:-translate-y-0.5 hover:shadow-md", LANE_BG[lane.key])}>
+                    <Link href={`/events/${id}/sponsors/${p.id}`} className={cx("card-ink block p-4 transition hover:-translate-y-0.5", LANE_BG[lane.key])}>
                       <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0"><p className="truncate font-semibold">{co.name}</p><p className="truncate text-xs text-ink-soft/70">{co.sector}</p></div>
+                        <div className="min-w-0"><p className="truncate font-semibold">{co.name}</p><p className="truncate text-xs text-ink/70">{co.sector}</p></div>
                         {mode === "autopilot" ? <Bot className="size-4 shrink-0 text-lilac" aria-label={t.modes.autopilot} /> : null}
                       </div>
-                      {amount ? <p className="mt-3 text-xl font-semibold tabular-nums">{formatMoney(amount, ev.currency, locale)}</p> : <p className="mt-3 text-sm text-ink-soft/70">{t.sponsor.noAmount}</p>}
-                      {deal?.status === "signed" && amount ? <Progress className="mt-2" tone="sage" value={received / amount} label={t.sponsor.received} /> : null}
+                      {amount ? <p className="mt-3 text-xl font-semibold tabular-nums">{formatMoney(amount, ev.currency, locale)}</p> : <p className="mt-3 text-sm text-ink/70">{t.sponsor.noAmount}</p>}
+                      {deal?.status === "signed" && amount ? <Progress className="mt-2" tone="ink" value={received / amount} label={t.sponsor.received} /> : null}
                       <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px]">
                         {escalated ? <span className="chip bg-paper text-blush"><AlertTriangle className="size-3" />{t.sponsor.escalatedBanner}</span>
                           : draft ? <span className="chip bg-paper text-ink-soft"><PenLine className="size-3" />{t.common.draft}</span>
                           : awaitingUs ? <span className="chip bg-ink text-paper"><MessageCircleReply className="size-3" />{t.sponsor.actions.reply}</span> : null}
-                        {lastAt ? <span className="ml-auto text-ink-soft/70">{daysBetween(lastAt, now)} {t.common.days}</span> : null}
+                        {lastAt ? <span className="ml-auto text-ink/70">{daysBetween(lastAt, now)} {t.common.days}</span> : null}
                       </div>
                     </Link>
                   </li>

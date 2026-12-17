@@ -2,6 +2,7 @@ import { getDict } from "@/i18n/server";
 import { Logo } from "@/components/logo";
 import { LocaleSwitch } from "@/components/locale-switch";
 import Link from "next/link";
+import { PASTELS, Shape } from "@/components/ui/shapes";
 
 export default async function AuthLayout({ children }: { children: React.ReactNode }) {
   const { t } = await getDict();
@@ -11,13 +12,14 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
         <Link href="/"><Logo dark /></Link>
         <div>
           <p className="h-display max-w-md text-5xl leading-[1.05]">{t.app.tagline}</p>
-          <div className="mt-10 grid max-w-md grid-cols-3 gap-3 text-sm">
-            {[["01", t.dna.title], ["02", t.events.tabs.prospection], ["03", t.pipeline.columns.won]].map(([n, l]) => (
-              <div key={n} className="rounded-2xl bg-white/5 p-4"><div className="text-ember">{n}</div><div className="mt-2 text-paper/80">{l}</div></div>
+          <ol className="mt-10 grid max-w-lg grid-cols-3 gap-3 text-sm">
+            {([[t.dna.title, "lemon", "plus"], [t.events.tabs.prospection, "rose", "drop"], [t.pipeline.columns.won, "olive", "burst"]] as const).map(([l, c, k]) => (
+              <li key={l} className={`relative isolate min-h-28 overflow-hidden rounded-2xl p-4 font-medium text-ink ${PASTELS[c].bg}`}>
+                <Shape kind={k} className={`-right-8 -bottom-8 size-20 ${PASTELS[c].shape}`} />{l}
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
-        <div className="pointer-events-none absolute -right-24 -bottom-24 size-96 rounded-full bg-ember/20 blur-3xl" />
         <p className="text-xs text-paper/50">© SponsAi</p>
       </aside>
       <main className="flex flex-col px-6 py-8 sm:px-12">

@@ -45,7 +45,7 @@ export default async function DossierPage({ params, searchParams }: { params: Pr
   const prepare = async () => { "use server"; return prepareDossierEmail(id, dv.id); };
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] [&>*]:min-w-0">
+    <div className="grid gap-6 2xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] [&>*]:min-w-0">
       <section className="card p-6">
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <Chip tone={dv.status === "sent" ? "sage" : dv.status === "approved" ? "sky" : "butter"}>{t.sponsor.dossierStatus[dv.status]}</Chip>

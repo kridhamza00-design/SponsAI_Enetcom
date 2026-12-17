@@ -6,8 +6,10 @@ import {
 import { withOrg, schema as s } from "@/db";
 import { appContext } from "@/lib/context";
 import { loadDashboard } from "@/lib/dashboard";
+import { todoHref } from "@/lib/todo-href";
 import type { Dashboard, DashTodo } from "@/domain/dashboard";
 import { Chip, Empty, type Tone } from "@/components/ui/bits";
+import { PASTELS, Shape, type Pastel, type ShapeKind } from "@/components/ui/shapes";
 import { FundingChart, FunnelChart, MixBars, MoneyChart, OutreachChart } from "@/components/dashboard/charts";
 import { cx, formatDate, formatMoney } from "@/lib/util";
 import type { Dict } from "@/i18n";
@@ -15,7 +17,9 @@ import type { Dict } from "@/i18n";
 export const metadata = { title: "Tableau de bord" };
 
 const MONEY = { received: "#8a3414", contracted: "#d4552a", proposed: "#eb9a74" };
+const TODO_TONE: Record<DashTodo["kind"], Pastel> = { overdue: "rose", due: "lemon", reply: "sky", draft: "lilac", dossier: "olive", sign: "olive", followup: "sky", brief: "lemon" };
 const TODO_ICON = { overdue: TriangleAlert, due: Wallet, reply: MessageCircleReply, draft: PenLine, dossier: FileText, sign: FileCheck, followup: Send, brief: ClipboardCheck } as const;
+const SPONSOR_TONES: Pastel[] = ["lemon", "rose", "sky", "olive", "lilac"];
 const STATUS_TONE: Record<string, Tone> = { proposed: "muted", negotiating: "butter", agreed: "sky", signed: "sage", cancelled: "muted" };
 
 export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ scope?: string }> }) {
@@ -39,12 +43,19 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   return (
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="h-display text-4xl sm:text-5xl">{t.dash.hello}, {first}</h1>
+        <div>
+          <h1 className="h-display text-4xl sm:text-5xl">{t.dash.hello}, {first}</h1>
+          {events.length ? (
+            <p className="mt-2 max-w-[60ch] text-ink-soft">
+              {data.todos.length === 0 ? t.dash.waiting.zero : data.todos.length === 1 ? t.dash.waiting.one : t.dash.waiting.many.replace("{n}", String(data.todos.length))}
+            </p>
+          ) : null}
+        </div>
         {events.length ? (
           <nav aria-label={t.dash.scopeLabel} className="flex flex-wrap gap-2">
             {scopes.map(([k, label]) => (
               <Link key={k} href={k === "current" ? "/dashboard" : `/dashboard?scope=${k}`} aria-current={scope === k ? "page" : undefined}
-                className={cx("rounded-full px-4 py-1.5 text-sm transition", scope === k ? "bg-ink text-paper" : "bg-paper text-ink-soft hover:bg-sand-deep")}>{label}</Link>
+                className="pill">{label}</Link>
             ))}
           </nav>
         ) : null}
@@ -123,23 +134,22 @@ function Card({ title, sub, children, className }: { title: string; sub?: string
 
 function Kpis({ data, t, money, pct }: Helpers) {
   const { money: m, counts: c, goal } = data;
-  const cards = [
-    { label: t.dash.kpi.contracted, value: money(m.contracted), sub: goal.target ? `${pct(m.contracted / goal.target)} ${t.dash.ofGoal}` : t.dash.noGoal, delta: m.contracted30, dot: MONEY.contracted },
-    { label: t.dash.kpi.received, value: money(m.received), sub: m.contracted ? `${pct(m.received / m.contracted)} ${t.dash.ofContracted}` : "–", delta: m.received30, dot: MONEY.received },
-    { label: t.dash.kpi.proposed, value: money(m.proposed), sub: `${c.openDeals} ${c.openDeals > 1 ? t.dash.openDeals : t.dash.openDeal}`, dot: MONEY.proposed },
-    { label: t.dash.kpi.signed, value: String(c.signed), sub: c.winRate === null ? "–" : `${pct(c.winRate)} ${t.dash.winRate}` },
+  const cards: { label: string; value: string; sub: string; delta?: number; color: Pastel; shape: ShapeKind; pos: string }[] = [
+    { label: t.dash.kpi.contracted, value: money(m.contracted), sub: goal.target ? `${pct(m.contracted / goal.target)} ${t.dash.ofGoal}` : t.dash.noGoal, delta: m.contracted30, color: "lemon", shape: "plus", pos: "-right-14 -top-14 size-40 rotate-12" },
+    { label: t.dash.kpi.received, value: money(m.received), sub: m.contracted ? `${pct(m.received / m.contracted)} ${t.dash.ofContracted}` : "–", delta: m.received30, color: "rose", shape: "drop", pos: "-right-16 -top-16 size-40" },
+    { label: t.dash.kpi.proposed, value: money(m.proposed), sub: `${c.openDeals} ${c.openDeals > 1 ? t.dash.openDeals : t.dash.openDeal}`, color: "sky", shape: "burst", pos: "-right-16 -bottom-20 size-44" },
+    { label: t.dash.kpi.signed, value: String(c.signed), sub: c.winRate === null ? "–" : `${pct(c.winRate)} ${t.dash.winRate}`, color: "olive", shape: "tri", pos: "-right-10 -bottom-14 size-36 -rotate-6" },
   ];
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {cards.map((k) => (
-        <div key={k.label} className="card p-5">
-          <p className="flex items-center gap-2 text-sm text-ink-soft">
-            {k.dot ? <span aria-hidden className="size-2.5 rounded-[3px]" style={{ background: k.dot }} /> : null}{k.label}
-          </p>
-          <p className="mt-2 text-3xl font-semibold tracking-tight">{k.value}</p>
-          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+        <div key={k.label} className={cx("relative isolate overflow-hidden rounded-[var(--radius-card)] p-5", PASTELS[k.color].bg)}>
+          <Shape kind={k.shape} className={cx(k.pos, PASTELS[k.color].shape)} />
+          <p className="text-sm font-medium text-ink/80">{k.label}</p>
+          <p className="mt-3 text-[2rem] font-semibold leading-none tracking-tight tabular-nums">{k.value}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-ink/75">
             <span>{k.sub}</span>
-            {k.delta ? <span className="font-medium text-sage">+{money(k.delta)} {t.dash.last30}</span> : null}
+            {k.delta ? <span className="rounded-full bg-paper/80 px-2 py-0.5 font-semibold text-ink">+{money(k.delta)} {t.dash.last30}</span> : null}
           </div>
         </div>
       ))}
@@ -158,9 +168,9 @@ function SmallStats({ data, t, money, pct }: Helpers) {
     [t.dash.small.daysToSign, c.medianDaysToSign === null ? "–" : `${c.medianDaysToSign} ${t.dash.daysUnit}`],
   ];
   return (
-    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-3 xl:grid-cols-6">
+    <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
       {items.map(([label, value]) => (
-        <div key={label} className="bg-paper px-4 py-3">
+        <div key={label} className="panel px-4 py-3">
           <dt className="text-xs text-muted">{label}</dt>
           <dd className="mt-0.5 text-lg font-semibold">{value}</dd>
         </div>
@@ -229,28 +239,22 @@ function Goal({ data, t, money, pct, locale }: Helpers & { locale: string }) {
   );
 }
 
-function todoHref(td: DashTodo) {
-  if (!td.prospectId) return `/events/${td.eventId}`;
-  if (!td.sponsor) return `/events/${td.eventId}/prospection/${td.prospectId}`;
-  return td.kind === "reply" || td.kind === "draft" ? `/events/${td.eventId}/sponsors/${td.prospectId}/conversation` : `/events/${td.eventId}/sponsors/${td.prospectId}`;
-}
-
 function Todos({ todos, t, locale }: { todos: DashTodo[]; t: Dict; locale: string }) {
   const shown = todos.slice(0, 7);
   return (
     <Card title={t.dash.todo.title}>
       {shown.length === 0 ? <p className="text-sm text-muted">{t.dash.todo.empty}</p> : (
-        <ul className="-mx-2 divide-y divide-line">
+        <ul className="space-y-2">
           {shown.map((td, i) => {
             const Icon = TODO_ICON[td.kind];
             const urgent = td.kind === "overdue";
             return (
               <li key={`${td.kind}-${td.prospectId ?? td.eventId}-${i}`}>
-                <Link href={todoHref(td)} className="group flex items-center gap-3 rounded-lg px-2 py-2.5 transition hover:bg-sand">
-                  <span className={cx("grid size-8 shrink-0 place-items-center rounded-full", urgent ? "bg-ember-soft text-ember-deep" : "bg-sand-deep text-ink-soft")}><Icon className="size-4" aria-hidden /></span>
+                <Link href={todoHref(td)} className={cx("group flex items-center gap-3 rounded-2xl px-3 py-2.5 transition", urgent ? "bg-rose/35 hover:bg-rose/50" : "bg-panel hover:bg-sand-deep")}>
+                  <span className={cx("grid size-9 shrink-0 place-items-center rounded-full text-ink", PASTELS[TODO_TONE[td.kind]].bg)}><Icon className="size-4" aria-hidden /></span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium">{td.label}</span>
-                    <span className={cx("block text-xs", urgent ? "font-medium text-ember-deep" : "text-muted")}>
+                    <span className={cx("block text-xs", urgent ? "font-medium text-ink" : "text-ink-soft")}>
                       {t.dash.todo.kinds[td.kind]}{td.date && (td.kind === "overdue" || td.kind === "due") ? ` · ${formatDate(td.date, locale)}` : ""}
                     </span>
                   </span>
@@ -271,20 +275,20 @@ function MainSponsors({ data, t, money, pct }: Helpers) {
   return (
     <Card title={t.dash.main.title}>
       {top.length === 0 ? <p className="text-sm text-muted">{t.dash.main.empty}</p> : (
-        <ul className="-mx-2 divide-y divide-line">
-          {top.map((sp) => {
+        <ul className="space-y-2">
+          {top.map((sp, i) => {
             const value = sp.contracted + sp.proposed;
             const paid = sp.contracted ? Math.min(1, sp.received / sp.contracted) : null;
             return (
               <li key={sp.id}>
-                <Link href={`/events/${sp.eventId}/sponsors/${sp.prospectId}`} className="group grid grid-cols-[2.25rem_1fr_auto] items-center gap-3 rounded-lg px-2 py-3 transition hover:bg-sand">
-                  <span aria-hidden className="grid size-9 place-items-center rounded-full bg-sand-deep text-sm font-semibold text-ink-soft">{sp.label.slice(0, 1)}</span>
+                <Link href={`/events/${sp.eventId}/sponsors/${sp.prospectId}`} className="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-3 rounded-2xl bg-panel px-3 py-3 transition hover:bg-sand-deep">
+                  <span aria-hidden className={cx("grid size-10 place-items-center rounded-full text-sm font-semibold text-ink", PASTELS[SPONSOR_TONES[i % SPONSOR_TONES.length]].bg)}>{sp.label.slice(0, 1)}</span>
                   <span className="min-w-0">
                     <span className="flex flex-wrap items-center gap-2"><span className="truncate font-medium">{sp.label}</span><Chip tone={STATUS_TONE[sp.status]}>{t.dash.main.status[sp.status]}</Chip></span>
                     <span className="block truncate text-xs text-muted">{sp.event}{sp.inKind ? ` · ${t.dash.legend.inKind} ${money(sp.inKind)}` : ""}</span>
                   </span>
                   <span className="text-right">
-                    <span className="block font-semibold tabular-nums">{money(value)}</span>
+                    <span className="inline-block rounded-full bg-paper px-3 py-1 font-semibold tabular-nums">{money(value)}</span>
                     {paid !== null ? (
                       <span className="mt-1 flex items-center justify-end gap-2 text-xs text-muted">
                         <span className="h-1.5 w-16 overflow-hidden rounded-full bg-sand-deep"><span className="block h-full rounded-full" style={{ width: `${paid * 100}%`, background: MONEY.received }} /></span>
