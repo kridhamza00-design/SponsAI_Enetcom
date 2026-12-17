@@ -1,6 +1,6 @@
 const fr = {
   app: { tagline: "Votre comité de sponsoring, dans un onglet." },
-  nav: { home: "Accueil", events: "Événements", sponsors: "Base sponsors", deals: "Accords & revenus", organization: "Organisation", settings: "Paramètres", logout: "Déconnexion", language: "English" },
+  nav: { home: "Accueil", events: "Événements", sponsors: "Base sponsors", deals: "Accords & revenus", organization: "Organisation", settings: "Paramètres", logout: "Déconnexion", language: "English", general: "Général", workspace: "Espace" },
   common: {
     save: "Enregistrer", saving: "Enregistrement…", cancel: "Annuler", continue: "Continuer", back: "Retour", edit: "Modifier", delete: "Supprimer", add: "Ajouter",
     confirm: "Confirmer", close: "Fermer", open: "Ouvrir", none: "Aucun", unknown: "Non renseigné", optional: "facultatif", generate: "Générer avec l'IA", generating: "Génération…",
@@ -29,6 +29,7 @@ const fr = {
     orgTypes: { association: "Association", agency: "Agence événementielle", club: "Club", company: "Entreprise", university: "Université / école", other: "Autre" },
   },
   dash: {
+    waiting: { zero: "Rien d'urgent aujourd'hui. Les chiffres ci-dessous se mettent à jour à chaque échange.", one: "Une action vous attend aujourd'hui.", many: "{n} actions vous attendent aujourd'hui." },
     hello: "Bonjour", contracted: "Financement contractualisé", scopeLabel: "Périmètre", scope: { current: "Événements en cours", all: "Tout l'historique" },
     kpi: { contracted: "Contractualisé", received: "Reçu", proposed: "En négociation", signed: "Sponsors signés" },
     ofGoal: "de l'objectif", ofContracted: "du contractualisé", openDeal: "accord ouvert", openDeals: "accords ouverts", winRate: "des contactés signent", last30: "sur 30 jours", noGoal: "Aucun objectif défini",
@@ -52,6 +53,7 @@ const fr = {
     formula: "Contractualisé : accords signés. Reçu : versements enregistrés. Une promesse ne compte jamais comme reçue. L'objectif se mesure sur le numéraire contractualisé.",
   },
   events: {
+    funding: "Financement", noSponsors: "Pas encore de sponsor", promoTitle: "Un nouvel événement en vue ?", promoSub: "Décrivez-le une fois. SponsAi prépare l'offre, les contreparties et une première liste d'entreprises à contacter.",
     title: "Événements", new: "Créer un événement", empty: "Aucun événement pour ce filtre.", participants: "participants", target: "Objectif",
     status: { draft: "Brouillon", active: "Actif", negotiation: "Négociation", closed: "Clôturé" },
     types: { conference: "Conférence", festival: "Festival", sport: "Sportif", gala: "Gala", concert: "Concert", forum: "Forum", hackathon: "Hackathon", other: "Autre" },
@@ -165,6 +167,7 @@ const fr = {
     dailyLimit: "Limite quotidienne de 10 messages atteinte.", newRecipientLimit: "Limite de 5 nouveaux destinataires par jour atteinte.", newReply: "Une nouvelle réponse est arrivée : relisez avant d'envoyer.", uncertain: "Statut d\'envoi incertain : vérifiez la boîte mail avant de réessayer.", failed: "L\'envoi a échoué. Rien n\'est parti.",
   },
   sponsor: {
+    history: "Historique avec vous", historyEmpty: "Premier échange avec cette entreprise.", exchanges: "échanges", sector: "Secteur", city: "Ville", website: "Site", stageNow: "Étape",
     noAmount: "Pas encore de montant", laneEmpty: "Personne à cette étape",     available: "Disponible", quantity: "Quantité", amount: "Montant", agreedHint: "Enregistrez le montant convenu des deux côtés. Les contreparties restent réservées à ce sponsor.", cancelHint: "Libère les contreparties réservées. Vous pourrez ensuite faire une nouvelle proposition.", cancelledNote: "Cet accord a été annulé.",
         dossierStatus: { draft: "Brouillon", approved: "Approuvé", sent: "Envoyé" }, onePerLine: "un par ligne",
     d: { title: "Titre", intro: "Introduction", whyYou: "Pourquoi vous", audience: "Public", options: "Options", mutualBenefits: "Bénéfices mutuels", activation: "Idées d'activation", limits: "Limites", questions: "Questions ouvertes", nextSteps: "Prochaines étapes" },
@@ -201,6 +204,7 @@ const fr = {
     replies: "Réponses", lost: "Relation close", reopen: "Retour à la prospection",
   },
   team: { title: "Comité de sponsoring", sub: "Chaque membre a un accès complet à l'espace. Les actions sont tracées.", invite: "Créer un lien d'invitation", inviteEmail: "Email (facultatif, limite le lien à cette adresse)", link: "Lien d'invitation (valable 7 jours)", members: "Membres", joining: "Vous rejoignez", role: { owner: "Propriétaire", admin: "Admin", member: "Membre" }, pending: "Invitations en attente" },
+  assistant: { open: "Assistant", title: "Assistant SponsAi", close: "Fermer l'assistant", hello: "Bonjour, {name}.", intro: { sponsor: "J'ai relu ce sponsor.", event: "J'ai relu cet événement.", all: "J'ai relu vos événements en cours." }, count: { zero: "Rien d'urgent pour l'instant.", one: "Une chose mérite votre attention.", many: "{n} choses méritent votre attention." }, show: "Voir les recommandations", hide: "Masquer", loading: "Je regarde…", error: "Impossible de charger les recommandations. Réessayez.", retry: "Réessayer" },
   unsubscribe: { title: "Désinscription", confirm: "Ne plus recevoir d'emails de {org}", button: "Me désinscrire", done: "C'est noté. {org} ne vous écrira plus à cette adresse.", invalid: "Ce lien de désinscription est invalide." },
   invite: { invalid: "Ce lien d'invitation est invalide ou expiré." },
   modes: { title: "Mode de négociation", sub: "Par défaut pour cet événement. Modifiable pour chaque sponsor.", manual: "Manuel", hybrid: "Hybride", autopilot: "Pilote automatique",

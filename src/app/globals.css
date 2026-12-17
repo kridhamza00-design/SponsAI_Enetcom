@@ -22,20 +22,38 @@
   --color-blush: #b04f68;
   --color-blush-soft: #f3d6dd;
   --color-peach-soft: #f8ddca;
+  /* Pastel surfaces for KPI and event cards: ink text sits on all of them (contrast > 9:1). */
+  --color-lemon: #f5d96f;
+  --color-lemon-deep: #e6c245;
+  --color-rose: #f4bad5;
+  --color-rose-deep: #ea97be;
+  --color-olive: #b3c07c;
+  --color-olive-deep: #93a35c;
+  --color-sky-pastel: #bccdf0;
+  --color-sky-deep: #93acdf;
+  --color-lilac-pastel: #d9c9f2;
+  --color-lilac-deep: #b9a2e4;
+  --color-panel: #efe7d8;
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-dm-serif), ui-serif, Georgia, serif;
+  --font-display: var(--font-bricolage), var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --radius-card: 1.25rem;
 }
 
-html { background: var(--color-sand); color: var(--color-ink); }
+html { background: var(--color-sand); color: var(--color-ink); scrollbar-color: var(--color-line) transparent; }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--color-ember-soft); color: var(--color-ink); }
 :root { caret-color: var(--color-ember); accent-color: var(--color-ember); }
 input, td, dd { font-variant-numeric: tabular-nums; }
 
 @layer components {
-  .h-display { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.05; }
+  .h-display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.025em; line-height: 1.05; text-wrap: balance; }
   .card { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-card); }
+  /* Outlined pastel card (events, KPIs): one ink border, no shadow. */
+  .card-ink { border: 1.5px solid var(--color-ink); border-radius: var(--radius-card); position: relative; overflow: hidden; isolation: isolate; }
+  .panel { background: var(--color-panel); border-radius: 1rem; }
+  .pill { display: inline-flex; align-items: center; gap: .35rem; border-radius: 999px; padding: .35rem .9rem; font-size: .8125rem; font-weight: 500; transition: background .15s, color .15s, border-color .15s; border: 1px solid var(--color-ink); color: var(--color-ink); }
+  .pill:hover { background: color-mix(in srgb, var(--color-ink) 6%, transparent); }
+  .pill[aria-current], .pill[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 999px; padding: .6rem 1.1rem; font-size: .875rem; font-weight: 600; transition: background .15s, color .15s, opacity .15s, transform .05s; white-space: nowrap; cursor: pointer; }
   .btn:active { transform: translateY(1px); }
   .btn:disabled { opacity: .5; cursor: not-allowed; }
@@ -56,6 +74,10 @@ input, td, dd { font-variant-numeric: tabular-nums; }
   .link:hover { text-decoration: underline; }
   :focus-visible { outline: 2px solid var(--color-ember); outline-offset: 2px; }
 }
+
+@keyframes assistant-in { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+.assistant-in { transform-origin: bottom right; animation: assistant-in .28s cubic-bezier(.16, 1, .3, 1); }
+@media (prefers-reduced-motion: reduce) { .assistant-in { animation: none; } }
 
 @media print {
   @page { margin: 16mm 14mm; }

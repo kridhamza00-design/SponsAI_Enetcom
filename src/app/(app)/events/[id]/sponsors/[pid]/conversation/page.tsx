@@ -27,7 +27,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
   const closed = sp.p.stage === "lost";
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] [&>*]:min-w-0">
+    <div className="grid gap-6 2xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] [&>*]:min-w-0">
       <div className="space-y-6">
         <section className="card p-6">
           <h3 className="h-display mb-4 text-2xl">{t.prospect.timeline}</h3>

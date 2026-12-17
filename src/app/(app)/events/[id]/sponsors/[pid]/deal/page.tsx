@@ -55,7 +55,7 @@ export default async function DealPage({ params }: { params: Promise<{ id: strin
   const qty = (bid: string) => deal.lines.find((l) => l.benefitId === bid)?.quantity ?? 0;
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] [&>*]:min-w-0">
+    <div className="grid gap-6 2xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] [&>*]:min-w-0">
       <section className="card p-6">
         <div className="mb-4 flex flex-wrap items-center gap-2"><h3 className="h-display text-2xl">{deal.title}</h3><Chip tone={TONE[deal.status]}>{t.deals.status[deal.status]}</Chip></div>
         {editable ? (

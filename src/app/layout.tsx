@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { DM_Sans, DM_Serif_Display } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import { getLocale } from "@/i18n/server";
 import "./globals.css";
 
 const sans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"] });
-const serif = DM_Serif_Display({ variable: "--font-dm-serif", subsets: ["latin"], weight: "400" });
+const display = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], weight: ["500", "600", "700"] });
 
 export const metadata: Metadata = {
   title: { default: "SponsAi", template: "%s · SponsAi" },
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
   return (
-    <html lang={locale} className={`${sans.variable} ${serif.variable} h-full`}>
+    <html lang={locale} className={`${sans.variable} ${display.variable} h-full`}>
       <body className="min-h-full">{children}</body>
     </html>
   );

@@ -2,7 +2,7 @@ import type { Dict } from "./fr";
 
 const en: Dict = {
   app: { tagline: "Your sponsorship committee, in a browser tab." },
-  nav: { home: "Home", events: "Events", sponsors: "Sponsor base", deals: "Deals & revenue", organization: "Organisation", settings: "Settings", logout: "Log out", language: "Français" },
+  nav: { home: "Home", events: "Events", sponsors: "Sponsor base", deals: "Deals & revenue", organization: "Organisation", settings: "Settings", logout: "Log out", language: "Français", general: "General", workspace: "Workspace" },
   common: {
     save: "Save", saving: "Saving…", cancel: "Cancel", continue: "Continue", back: "Back", edit: "Edit", delete: "Delete", add: "Add",
     confirm: "Confirm", close: "Close", open: "Open", none: "None", unknown: "Not provided", optional: "optional", generate: "Generate with AI", generating: "Generating…",
@@ -31,6 +31,7 @@ const en: Dict = {
     orgTypes: { association: "Association", agency: "Event agency", club: "Club", company: "Company", university: "University / school", other: "Other" },
   },
   dash: {
+    waiting: { zero: "Nothing urgent today. The figures below update with every exchange.", one: "One task is waiting for you today.", many: "{n} tasks are waiting for you today." },
     hello: "Hello", contracted: "Contracted funding", scopeLabel: "Scope", scope: { current: "Current events", all: "All history" },
     kpi: { contracted: "Contracted", received: "Received", proposed: "In negotiation", signed: "Signed sponsors" },
     ofGoal: "of goal", ofContracted: "of contracted", openDeal: "open deal", openDeals: "open deals", winRate: "of contacted companies sign", last30: "in 30 days", noGoal: "No goal set",
@@ -54,6 +55,7 @@ const en: Dict = {
     formula: "Contracted: signed deals. Received: recorded payments. A promise never counts as received. The goal tracks contracted cash.",
   },
   events: {
+    funding: "Funding", noSponsors: "No sponsor yet", promoTitle: "Another event coming up?", promoSub: "Describe it once. SponsAi drafts the offer, the counterparts and a first list of companies to contact.",
     title: "Events", new: "Create an event", empty: "No events for this filter.", participants: "attendees", target: "Target",
     status: { draft: "Draft", active: "Active", negotiation: "Negotiation", closed: "Closed" },
     types: { conference: "Conference", festival: "Festival", sport: "Sport", gala: "Gala", concert: "Concert", forum: "Forum", hackathon: "Hackathon", other: "Other" },
@@ -167,6 +169,7 @@ const en: Dict = {
     dailyLimit: "Daily limit of 10 messages reached.", newRecipientLimit: "Daily limit of 5 new recipients reached.", newReply: "A new reply arrived: review before sending.", uncertain: "Delivery status unknown: check the mailbox before trying again.", failed: "Sending failed. Nothing was sent.",
   },
   sponsor: {
+    history: "History with you", historyEmpty: "First time working with this company.", exchanges: "exchanges", sector: "Sector", city: "City", website: "Website", stageNow: "Stage",
     noAmount: "No amount yet", laneEmpty: "Nobody at this step",     available: "Available", quantity: "Quantity", amount: "Amount", agreedHint: "Record the amount you both agreed on. Counterparts stay reserved for this sponsor.", cancelHint: "Releases the reserved counterparts. You can start a new proposal afterwards.", cancelledNote: "This deal was cancelled.",
         dossierStatus: { draft: "Draft", approved: "Approved", sent: "Sent" }, onePerLine: "one per line",
     d: { title: "Title", intro: "Introduction", whyYou: "Why you", audience: "Audience", options: "Options", mutualBenefits: "Mutual benefits", activation: "Activation ideas", limits: "Limits", questions: "Open questions", nextSteps: "Next steps" },
@@ -203,6 +206,7 @@ const en: Dict = {
     replies: "Replies", lost: "Relationship closed", reopen: "Back to prospection",
   },
   team: { title: "Sponsorship committee", sub: "Every member has full access to the workspace. Actions are logged.", invite: "Create an invite link", inviteEmail: "Email (optional, restricts the link to this address)", link: "Invite link (valid 7 days)", members: "Members", joining: "You are joining", role: { owner: "Owner", admin: "Admin", member: "Member" }, pending: "Pending invitations" },
+  assistant: { open: "Assistant", title: "SponsAi assistant", close: "Close the assistant", hello: "Hello, {name}.", intro: { sponsor: "I went through this sponsor.", event: "I went through this event.", all: "I went through your current events." }, count: { zero: "Nothing urgent right now.", one: "One thing needs your attention.", many: "{n} things need your attention." }, show: "Show recommendations", hide: "Hide", loading: "Looking…", error: "Couldn't load the recommendations. Try again.", retry: "Try again" },
   unsubscribe: { title: "Unsubscribe", confirm: "Stop receiving emails from {org}", button: "Unsubscribe me", done: "Done. {org} will not write to this address again.", invalid: "This unsubscribe link is invalid." },
   invite: { invalid: "This invite link is invalid or expired." },
   modes: { title: "Negotiation mode", sub: "Default for this event. Can be changed per sponsor.", manual: "Manual", hybrid: "Hybrid", autopilot: "Autopilot",
